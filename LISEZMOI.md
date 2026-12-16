@@ -1,6 +1,6 @@
 # Ma mercerie — installation
 
-Appli web installable (PWA) : tissus, mercerie, patrons/tutos PDF, projets, souhaits.
+Appli web installable (PWA) : tissus, mercerie, patrons/tutos PDF, projets, souhaits, et un panier pour les achats. Mode clair ou sombre.
 Les données vivent dans le téléphone (IndexedDB), l'appli marche hors connexion, et une synchro Google Drive est possible en option.
 
 ## 1. Mettre l'appli en ligne (gratuit, GitHub Pages)
@@ -56,7 +56,7 @@ Elle n'a accès qu'aux fichiers qu'elle a créés elle-même (autorisation `driv
 ## 5. Mettre à jour l'appli
 
 1. Remplace les fichiers modifiés sur GitHub.
-2. Dans `sw.js`, augmente le numéro de la ligne `const VERSION = 'mercerie-v4'` (par exemple `v3`).
+2. Dans `sw.js`, augmente le numéro de la ligne `const VERSION = 'mercerie-v7'` (par exemple `v8`).
 3. Sur le téléphone, la mise à jour se fait toute seule : l'appli la télécharge en arrière-plan quand tu l'ouvres, puis l'applique au lancement suivant.
    - Sur iPhone, il faut fermer complètement l'appli (balayer vers le haut dans le sélecteur d'apps) avant de la relancer.
    - GitHub Pages peut mettre jusqu'à 10 minutes à publier la nouvelle version.

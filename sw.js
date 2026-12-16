@@ -1,6 +1,6 @@
 // Ma mercerie — service worker (hors connexion)
 // Change ce numéro à chaque mise à jour de index.html pour que les téléphones la récupèrent.
-const VERSION = 'mercerie-v4';
+const VERSION = 'mercerie-v7';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
 const RUNTIME_HOSTS = ['cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

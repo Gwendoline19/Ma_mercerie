@@ -5,155 +5,212 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Ma mercerie</title>
 <meta name="description" content="Mes tissus, ma mercerie, mes patrons et mes projets de couture">
-<meta name="theme-color" content="#d56cf0">
+<meta name="theme-color" content="#fdfbfd" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#17121f" media="(prefers-color-scheme: dark)">
+<script>
+function setTheme(t){const d=document.documentElement;if(t==='light'||t==='dark')d.dataset.theme=t;else delete d.dataset.theme;document.querySelectorAll('meta[name=theme-color]').forEach(m=>{const dark=t==='dark'||(t!=='light'&&m.media.includes('dark'));m.content=dark?'#17121f':'#fdfbfd'})}
+function savedTheme(){try{return localStorage.getItem('mercerie-theme')||'auto'}catch(e){return 'auto'}}
+setTheme(savedTheme());
+</script>
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mercerie">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
---g1:light-dark(#ee5ff0,#8a2a9c);--g2:light-dark(#a99bf5,#3f3d9e);--g3:light-dark(#5fe0f7,#0f7090);
---ink:light-dark(#24113d,#ffffff);--mute:light-dark(#46365f,#ece4f8);
---glass:light-dark(rgba(255,255,255,.6),rgba(30,14,55,.55));--glass2:light-dark(rgba(255,255,255,.78),rgba(30,14,55,.8));
---gb:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.28));--acc:light-dark(#7a1aa3,#ffd6ff);
---grad:linear-gradient(120deg,#a5138f,#5d3cc4 55%,#0b6f99);--r:12px;--rs:10px;
---ok:light-dark(#0b6b4f,#a6f7da);--okbg:light-dark(#d4f7e8,rgba(80,220,170,.2));--sb:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:light dark;--bg:light-dark(#fdfbfd,#17121f);--ink:light-dark(#3b2a4a,#f1eafb);--mute:light-dark(#776888,#b7abca);--line:light-dark(#efe9fb,#2e2540);--surf:light-dark(#fff,#3a2e54);--vio:light-dark(#8766ea,#a68bf5);--vio2:light-dark(#6b4bd0,#c6b3ff);--viobg:light-dark(#f5f2fe,#231c33);--viobg2:light-dark(#ede8fd,#342950);--pink:light-dark(#b8427c,#f6a0cb);--pinkbtn:#c9548f;--pinkbg:light-dark(#faedf5,#3d2034);--pinkline:light-dark(#f3dbe9,#5c3450);--head:light-dark(#fbf3f9,#231727);--green:light-dark(#73cf9e,#6cc897);--greentx:light-dark(#2d6249,#92e4ba);--greenbg:light-dark(#e8f8ee,#17352a);--okrow:light-dark(#f3fbf6,#152720);--stripe:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));--grad:linear-gradient(135deg,light-dark(#d0649f,#b8528a),light-dark(#8766ea,#7152d0));--r:14px;--sb:env(safe-area-inset-bottom,0px);--serif:Fraunces,Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html{background:var(--g2)}
-body{margin:0;min-height:100vh;color:var(--ink);font:500 16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(150px + var(--sb))}
-body::before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(circle at 88% 22%,rgba(255,255,255,.55) 0 70px,transparent 72px),radial-gradient(circle at 6% 62%,rgba(255,255,255,.45) 0 95px,transparent 97px),radial-gradient(circle at 70% 96%,rgba(255,255,255,.3) 0 60px,transparent 62px),linear-gradient(135deg,var(--g1),var(--g2) 52%,var(--g3))}
-h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;color:var(--ink);font:500 15px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(160px + var(--sb))}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.15;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid light-dark(#24113d,#fff);outline-offset:2px;box-shadow:0 0 0 6px light-dark(#fff,#24113d)}
+:focus-visible{outline:3px solid var(--vio2);outline-offset:2px}
 .vh{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-label.btn:focus-within{outline:3px solid light-dark(#24113d,#fff);outline-offset:2px}
-.skip{position:absolute;left:12px;top:-60px;z-index:50;background:#24113d;color:#fff;padding:10px 14px;border-radius:var(--rs);font-weight:700}
+label.btn:focus-within{outline:3px solid var(--vio2);outline-offset:2px}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--ink);color:var(--bg);padding:10px 14px;border-radius:var(--r);font-weight:700}
 .skip:focus{top:12px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-@media (prefers-reduced-transparency:reduce){.card,.srch,nav,.sheet,.stats div,.empty{background:light-dark(#fff,#24133d)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}}
-@media (forced-colors:active){.btn,.chip,.card,nav button[aria-current=page]{border:2px solid CanvasText}}
+@media (forced-colors:active){.btn,.chip,nav button[aria-current=page]{border:2px solid CanvasText}}
 
-header{color:light-dark(#24113d,#fff);padding:calc(18px + env(safe-area-inset-top,0px)) 16px 8px}
-header .in{max-width:1000px;margin:auto;display:flex;flex-wrap:wrap;gap:14px 24px;align-items:end;justify-content:space-between}
-header h1{font-size:clamp(30px,8vw,46px)}
-.top{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%}
-.stats{display:flex;gap:10px;flex-wrap:wrap}
-.stats div{min-width:92px;padding:10px 14px;border-radius:var(--r);background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-.stats b{display:block;font:700 24px/1 Montserrat,sans-serif}
-.stats span{font-size:13px}
-.hb{background:var(--glass2);border:1.5px solid var(--gb);color:var(--ink);border-radius:var(--rs);padding:6px 14px;font-size:14px;font-weight:600;min-height:44px;display:inline-flex;gap:6px;align-items:center}
-.hb svg{width:20px;height:20px}
-#note{max-width:1000px;margin:10px auto 0;padding:0 16px;font-size:14px;color:var(--ink);font-weight:600;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-#note:empty{display:none}
-#note button{border:1.5px solid var(--gb);background:var(--glass2);border-radius:var(--rs);padding:4px 14px;min-height:44px;font-size:14px;font-weight:600;color:var(--ink)}
-
-main{max-width:1000px;margin:auto;padding:10px 16px}
-#bar h2{font-size:28px;margin:8px 0 12px}
-.srch{width:100%;font-size:16px;padding:12px 18px;border:1.5px solid var(--gb);border-radius:var(--r);background:var(--glass2);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+header{position:sticky;top:0;z-index:4;background:var(--bg);border-bottom:1px solid var(--line);padding:calc(14px + env(safe-area-inset-top,0px)) 20px 14px}
+header .in,main,#note{max-width:720px;margin-left:auto;margin-right:auto}
+.top{display:flex;align-items:center;gap:14px}
+header h1{font-size:28px}
+header p{margin:0;font-size:13px;color:var(--mute)}
+.menub{background:var(--viobg2);border:0;border-radius:var(--r);min-height:44px;padding:0 14px;display:inline-flex;gap:8px;align-items:center;font-weight:700;flex:none}
+.menub svg{width:20px;height:20px;flex:none;color:var(--vio)}
+.sbox{position:relative;margin-top:12px}
+.sbox svg{position:absolute;left:14px;top:14px;width:19px;height:19px;color:var(--vio);opacity:.7;pointer-events:none}
+.srch{width:100%;font-size:16px;padding:11px 14px 11px 42px;border:1px solid var(--viobg2);border-radius:var(--r);background:var(--viobg)}
 .srch::placeholder{color:var(--mute)}
-.chips{display:flex;gap:8px;overflow-x:auto;padding:12px 0 4px;scrollbar-width:none}
-.chip{flex:none;border:1.5px solid var(--gb);background:var(--glass);color:var(--ink);border-radius:var(--rs);padding:8px 14px;font-size:14px;font-weight:600;min-height:44px;white-space:nowrap}
-.chip[aria-pressed=true]{background:light-dark(#24113d,#fff);border-color:light-dark(#24113d,#fff);color:light-dark(#fff,#24113d)}
-.sum{font-size:14px;color:var(--ink);margin:6px 0 4px;font-weight:600}
-#list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-top:8px}
-.card{background:var(--glass);border:1.5px solid var(--gb);border-radius:var(--r);padding:14px;display:grid;grid-template-columns:72px minmax(0,1fr);gap:12px;align-items:start;box-shadow:0 8px 30px rgba(80,30,140,.12)}
-.card.np{grid-template-columns:minmax(0,1fr)}
-.th{width:72px;height:72px;border-radius:var(--rs);object-fit:cover;background:rgba(255,255,255,.55);display:grid;place-items:center;font:700 24px Montserrat,sans-serif;color:var(--acc);border:1.5px solid var(--gb);padding:0}
-.card h3{font-size:18px;margin-bottom:3px;overflow-wrap:anywhere}
-.meta{font-size:14px;color:var(--mute);overflow-wrap:anywhere}
-.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
-.qty{display:flex;align-items:center;border:1.5px solid var(--gb);border-radius:var(--rs);overflow:hidden;background:var(--glass2)}
-.qty button{width:44px;height:44px;border:0;background:transparent;font-size:22px;color:var(--acc);font-weight:700}
-.qty b{min-width:74px;text-align:center;font-size:16px;padding:0 4px}
-.btn{border:1.5px solid var(--gb);background:var(--glass2);border-radius:var(--rs);padding:8px 16px;min-height:44px;font-size:14px;font-weight:600;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
-.btn.pri{background:var(--grad);border-color:rgba(255,255,255,.9);color:#fff;box-shadow:0 4px 14px rgba(160,60,220,.3)}
-.pill{display:inline-block;font-size:13px;font-weight:700;padding:3px 9px;border-radius:6px;background:light-dark(rgba(255,255,255,.85),rgba(255,255,255,.16));color:var(--acc);margin-right:4px}
-.pill.ok{background:var(--okbg);color:var(--ok)}
-.pill.out{background:light-dark(#e9e4ef,rgba(255,255,255,.14));color:var(--mute)}
-.miss{margin:10px 0 0;padding:10px 12px;border-radius:var(--rs);background:light-dark(rgba(255,255,255,.7),rgba(255,255,255,.1));font-size:14px;border-left:4px solid #a5138f}
-.miss ul{margin:4px 0 0;padding-left:18px}
-.big{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--rs);display:block;margin-bottom:10px;background:rgba(255,255,255,.4)}
-.good{margin:10px 0 0;padding:10px 12px;border-radius:var(--rs);background:var(--okbg);color:var(--ok);font-size:14px;font-weight:700}
-.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1.5px solid #fff}
-.empty{grid-column:1/-1;text-align:center;padding:40px 20px;color:var(--mute);background:var(--glass);border:1.5px solid var(--gb);border-radius:var(--r)}
-.empty b{display:block;font:700 20px Montserrat,sans-serif;color:var(--ink);margin-bottom:6px}
+#note{padding:8px 20px;font-size:13px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+#note:empty{display:none}
+#note button{border:1px solid var(--viobg2);background:var(--viobg);border-radius:10px;padding:4px 14px;min-height:44px;font-weight:700}
+main:focus{outline:none}
 
-nav{position:fixed;left:0;right:0;bottom:0;background:var(--glass2);border-top:1.5px solid var(--gb);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding:4px 4px calc(4px + var(--sb));z-index:5;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
-nav button{border:0;background:none;border-radius:var(--rs);padding:6px 2px;font-size:12px;font-weight:600;color:var(--mute);min-height:56px;display:grid;gap:2px;justify-items:center;align-content:center;position:relative}
-nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav button[aria-current=page]{color:var(--acc);font-weight:700}
-nav button[aria-current=page] svg{stroke-width:2.4}
-nav button[aria-current=page]::before{content:"";position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 3px 3px;background:var(--acc)}
-#fab{position:fixed;right:16px;bottom:calc(82px + var(--sb));z-index:6;height:56px;border-radius:16px;border:1.5px solid rgba(255,255,255,.9);background:var(--grad);color:#fff;font-weight:700;font-size:16px;padding:0 20px;box-shadow:0 6px 18px rgba(60,20,110,.35)}
-#ov{position:fixed;inset:0;background:rgba(60,20,90,.35);z-index:10;display:grid;align-items:end;justify-items:center;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sech{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:20px;background:var(--viobg);border-bottom:1px solid var(--line)}
+.sech.pk{background:var(--head)}
+.sech h2{font-size:23px}
+.sech p{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.sech .btn{flex:none}
+.count{flex:none;background:var(--pinkbg);color:var(--pink);font-weight:700;border-radius:10px;padding:8px 12px;font-size:14px}
+.chips{display:flex;gap:10px;overflow-x:auto;padding:14px 20px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.chip{flex:none;border:0;background:var(--viobg);color:var(--mute);border-radius:12px;padding:0 16px;font-size:14px;font-weight:700;min-height:44px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--pinkbg);color:var(--pink)}
+.sum{font-size:13px;color:var(--mute);margin:0;padding:10px 20px 0;font-weight:600}
+.sum:empty{display:none}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:linear-gradient(90deg,var(--head),var(--viobg),var(--head));border-bottom:1px solid var(--line)}
+.stats button{border:0;background:none;padding:14px 6px;font-size:13px;color:var(--mute);min-height:70px}
+.stats button+button{border-left:1px solid var(--line)}
+.stats b{display:block;font:700 23px/1.3 var(--serif);color:var(--ink)}
+.stats .g b{color:var(--greentx)}
+.stats .p b{color:var(--pink)}
+.band{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 20px;background:var(--head);border-bottom:1px solid var(--line)}
+.band h2,.band h3{font:700 14px/1.4 "Plus Jakarta Sans",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.05em}
+.band.ok{background:var(--greenbg);color:var(--greentx)}
+.band.ok span{background:var(--surf);border-radius:10px;padding:4px 10px;font-size:12px;font-weight:700;flex:none}
+
+.card{display:grid;grid-template-columns:60px minmax(0,1fr) auto;gap:6px 14px;align-items:center;padding:16px 20px;border-bottom:1px solid var(--line)}
+.card.np{grid-template-columns:minmax(0,1fr) auto}
+.card.ok{background:var(--okrow)}
+.card>.row,.card>.full{grid-column:1/-1}
+.th{width:60px;height:60px;border-radius:var(--r);object-fit:cover;background:var(--viobg2) repeating-linear-gradient(45deg,transparent 0 6px,var(--stripe) 6px 8px);display:grid;place-items:center;font:700 22px var(--serif);color:var(--vio2);border:1px solid var(--surf);box-shadow:0 1px 4px rgba(80,50,120,.1)}
+.card h3{font-size:18px;overflow-wrap:anywhere}
+.kicker{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--greentx)}
+.meta{font-size:13px;color:var(--mute);overflow-wrap:anywhere}
+.meta b{color:var(--vio2)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.qty{display:flex;align-items:center;gap:2px;background:var(--viobg);border-radius:var(--r);padding:4px}
+.qty button{width:40px;height:40px;border:0;border-radius:10px;background:var(--surf);font-size:20px;font-weight:700}
+.qty b{min-width:50px;text-align:center;font-size:14px;padding:0 2px}
+.btn{border:1px solid var(--viobg2);background:var(--viobg);border-radius:12px;padding:8px 16px;min-height:44px;font-size:14px;font-weight:700;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;color:var(--ink)}
+.btn.pri{background:var(--grad);border-color:transparent;color:#fff}
+.btn.pk{background:var(--pinkbg);border-color:var(--pinkline);color:var(--pink)}
+.btn.rose{background:var(--pinkbtn);border-color:transparent;color:#fff}
+.btn.vio{background:#7a58dc;border-color:transparent;color:#fff}
+.btn.go{background:var(--green);border-color:transparent;color:#143d2b}
+.btn:disabled{opacity:.7;cursor:default}
+.pill{display:inline-block;font-size:12px;font-weight:700;padding:3px 9px;border-radius:8px;background:var(--viobg2);color:var(--vio2);margin-right:4px}
+.pill.ok{background:var(--greenbg);color:var(--greentx)}
+.pill.pk{background:var(--pinkbg);color:var(--pink)}
+.pill.out{background:var(--line);color:var(--mute)}
+.pct{font:700 18px var(--serif);color:var(--pink);align-self:start}
+.bar{height:9px;border-radius:9px;background:var(--viobg);overflow:hidden;margin:8px 0 4px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#dd78b0,#a48cf0);border-radius:9px}
+.steps{list-style:none;margin:0;padding:0}
+.steps .ck{min-height:40px;font-weight:500;font-size:14px}
+.steps input:checked+span{text-decoration:line-through;color:var(--mute)}
+.miss{margin:6px 0 0;padding:10px 12px;border-radius:12px;background:var(--pinkbg);font-size:13px}
+.miss ul{margin:4px 0 0;padding-left:18px}
+.big{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);display:block;margin-bottom:10px;background:var(--viobg)}
+.good{margin:6px 0 0;padding:10px 12px;border-radius:12px;background:var(--greenbg);color:var(--greentx);font-size:13px;font-weight:700}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:1.5px solid #fff;box-shadow:0 0 0 1px var(--line)}
+.empty{text-align:center;padding:36px 20px;color:var(--mute);border-bottom:1px solid var(--line)}
+.empty b{display:block;font:700 19px var(--serif);color:var(--ink);margin-bottom:6px}
+.pad{padding:14px 20px;margin:0}
+#cartq{display:flex;gap:10px;margin:0;padding:14px 20px 0}
+#cartq .srch{flex:1;padding-left:14px}
+.cl{list-style:none;margin:0;padding:0}
+.cl li{padding:12px 20px;border-bottom:1px solid var(--line)}
+.cl .ck{align-items:flex-start;overflow-wrap:anywhere}
+.cl .ck>span{flex:1}
+.cl .done b{text-decoration:line-through;color:var(--mute)}
+.cl .row{justify-content:space-between;padding-left:34px}
+
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--bg);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 8px calc(8px + var(--sb));z-index:5}
+nav button{border:0;background:none;border-radius:var(--r);padding:4px 2px;font-size:12px;color:var(--mute);min-height:54px;display:grid;gap:2px;justify-items:center;align-content:center;position:relative}
+nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav button[aria-current=page]{background:var(--pinkbg);color:var(--pink);font-weight:700}
+nav .badge{position:absolute;top:2px;left:50%;margin-left:5px;min-width:20px;padding:0 5px;border-radius:9px;background:var(--pinkbtn);color:#fff;font-size:11px;font-weight:700;line-height:19px}
+#fab{position:fixed;right:18px;bottom:calc(88px + var(--sb));z-index:6;width:60px;height:60px;border-radius:18px;border:0;background:var(--grad);color:#fff;font-size:34px;line-height:1;box-shadow:0 8px 20px rgba(135,102,234,.35)}
+#ov{position:fixed;inset:0;background:light-dark(rgba(59,42,74,.35),rgba(5,3,10,.65));z-index:10;display:grid;align-items:end;justify-items:center}
 #ov[hidden],#pv[hidden]{display:none}
-.sheet{background:light-dark(rgba(255,255,255,.82),rgba(35,18,60,.9));backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px);border:1.5px solid var(--gb);border-bottom:0;width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:16px 16px 0 0;padding:20px 16px calc(24px + var(--sb))}
-.sheet h2{font-size:24px;margin-bottom:12px;padding-right:50px}
+.sheet{background:var(--bg);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 20px calc(24px + var(--sb))}
+.sheet h2{font-size:23px;margin-bottom:14px;padding-right:50px}
 .sheet h2:focus{outline:none}
+.sheet h3{font-size:17px;margin:20px 0 6px}
 #frm{clear:both}
-.req{color:var(--acc)}
-.sheet h3{font-size:18px;margin:20px 0 6px}
-.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:var(--rs);border:1.5px solid var(--gb);background:var(--glass2);font-size:24px;color:var(--ink)}
+.req{color:var(--pink)}
+.x{position:sticky;top:0;float:right;width:44px;height:44px;border-radius:12px;border:0;background:var(--viobg);font-size:24px;z-index:1}
+#ov.drawer{align-items:stretch;justify-items:start}
+.drawer .sheet{width:min(340px,86%);max-height:none;height:100%;border-radius:0 26px 26px 0;padding:0 0 calc(20px + var(--sb))}
+.drawer .x{margin:12px 12px 0 0;background:var(--surf)}
+.mh{background:linear-gradient(150deg,var(--pinkbg),var(--viobg2));padding:calc(20px + env(safe-area-inset-top,0px)) 20px 18px}
+.mh .lbl,.mgroup{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--mute)}
+.mh .lbl{color:var(--vio2);margin:0 0 18px}
+.mh .who{display:flex;gap:14px;align-items:center}
+.mh .av{width:56px;height:56px;border-radius:16px;background:var(--pinkbg);border:1px solid var(--pinkline);color:var(--pink);display:grid;place-items:center;font:700 20px var(--serif);flex:none}
+.sheet .mh h2{margin:0;padding:0;font-size:21px}
+.mgroup{margin:14px 20px 4px}
+.mi{display:flex;width:100%;gap:14px;align-items:center;border:0;background:none;text-align:left;padding:6px 20px;min-height:54px;font-weight:600}
+.mi i{width:40px;height:40px;border-radius:12px;background:var(--viobg);display:grid;place-items:center;font-style:normal;flex:none}
+.mi span{flex:1}
+.themes{margin:6px 20px}
+.mi em{font-style:normal;font-weight:700;font-size:13px;color:var(--vio2)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;background:var(--viobg);border-radius:var(--r);padding:4px;margin-bottom:16px;clear:both}
+.seg button{border:0;background:none;border-radius:10px;min-height:44px;font-size:13px;font-weight:700;color:var(--mute);padding:0 2px}
+.seg button[aria-pressed=true]{background:var(--surf);color:var(--pink);box-shadow:0 1px 4px rgba(80,50,120,.12)}
 .f{display:grid;gap:4px;margin-bottom:12px}
-.f>span{font-size:14px;font-weight:600}
-.f input:not([type=checkbox]):not([type=color]),.f select,.f textarea,.bes input,.bes select{width:100%;font-size:16px;padding:10px 14px;border:1.5px solid light-dark(#cbb8e3,rgba(255,255,255,.3));border-radius:var(--rs);background:light-dark(#fff,rgba(255,255,255,.08))}
+.f>span{font-size:13px;font-weight:700}
+.f input:not([type=checkbox]):not([type=color]),.f select,.f textarea,.bes input,.bes select{width:100%;font-size:16px;padding:11px 14px;border:1px solid var(--viobg2);border-radius:var(--r);background:var(--viobg)}
 .f textarea{min-height:80px}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:0 12px}
-.ck{display:flex;gap:10px;align-items:center;min-height:44px;font-weight:600}
-.ck input{width:24px;height:24px;accent-color:#7a1aa3}
-.f input[type=color]{width:64px;height:44px;border:1.5px solid light-dark(#cbb8e3,rgba(255,255,255,.3));border-radius:var(--rs);padding:2px;background:transparent}
+.ck{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:600}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--vio)}
+.f input[type=color]{width:64px;height:44px;border:1px solid var(--viobg2);border-radius:12px;padding:2px;background:transparent}
 .up{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
-.up img{width:64px;height:64px;object-fit:cover;border-radius:var(--rs)}
-.bes{border:1.5px solid light-dark(#cbb8e3,rgba(255,255,255,.25));border-radius:var(--r);padding:10px;margin-bottom:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:light-dark(rgba(255,255,255,.5),rgba(255,255,255,.05))}
+.up img{width:64px;height:64px;object-fit:cover;border-radius:12px}
+.bes{border:1px solid var(--viobg2);border-radius:var(--r);padding:10px;margin-bottom:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .bes .w{grid-column:1/-1}
 .foot{display:flex;gap:10px;flex-wrap:wrap;justify-content:space-between;margin-top:16px}
-#toast{position:fixed;left:50%;bottom:calc(150px + var(--sb));transform:translateX(-50%);background:rgba(45,20,75,.88);color:#fff;padding:10px 16px;border-radius:var(--rs);font-size:14px;z-index:30;max-width:90vw;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.foot .btn.pri{flex:1}
+#toast{position:fixed;left:50%;bottom:calc(160px + var(--sb));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:14px;z-index:30;max-width:90vw;width:max-content}
 #toast:empty{display:none}
 #pv{position:fixed;inset:0;z-index:20;background:#2a2238;display:grid;grid-template-rows:auto 1fr}
-#pv .ptop{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:var(--grad);color:#fff;flex-wrap:wrap}
+#pv .ptop{display:flex;gap:8px;align-items:center;padding:calc(8px + env(safe-area-inset-top,0px)) 10px 8px;background:#5b3fc0;color:#fff;flex-wrap:wrap}
 #pv .ptop b{flex:1;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#pv .ptop .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.8);color:#fff;min-height:44px}
+#pv .ptop .btn{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.8);color:#fff}
 #pvb{overflow:auto;padding:10px 0 calc(20px + var(--sb));text-align:center;-webkit-overflow-scrolling:touch}
 #pvb canvas{display:block;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px #0006;max-width:none}
 #pvb p{color:#ddd}
 .small{font-size:13px;color:var(--mute)}
-code{overflow-wrap:anywhere;background:rgba(255,255,255,.5);padding:1px 5px;border-radius:5px;font-size:13px}
+code{overflow-wrap:anywhere;background:var(--viobg);padding:1px 5px;border-radius:5px;font-size:13px}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Aller au contenu</a>
 <header id="hdr"><div class="in">
-<div class="top"><h1>Ma mercerie</h1><button class="hb" id="setb" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Réglages</button></div>
-<div class="stats" id="stats" aria-label="Résumé"></div>
+<div class="top"><button class="menub" id="menub" type="button" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h13"/></svg>Menu</button><div><h1>Ma mercerie</h1><p>Mercerie &amp; créations</p></div></div>
+<div class="sbox"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><input class="srch" id="q" type="search" placeholder="Rechercher tissu, bouton, patron, projet…" aria-label="Rechercher" autocomplete="off"></div>
 </div></header>
 <div id="note"></div>
 <main id="main" tabindex="-1"><div id="bar"></div><div id="list" aria-live="polite" aria-busy="false"><p class="empty"><b>Chargement…</b></p></div></main>
 <nav id="nav" aria-label="Sections"></nav>
-<button id="fab" type="button">+ Ajouter</button>
+<button id="fab" type="button" aria-label="Ajouter">+</button>
 <div id="ov" hidden><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="dlgt" id="sheet"></div></div>
 <div id="pv" hidden role="dialog" aria-modal="true" aria-labelledby="pvt"><div class="ptop"><b id="pvt"></b><button class="btn" id="pvm" type="button" aria-label="Dézoomer">−</button><button class="btn" id="pvp" type="button" aria-label="Zoomer">+</button><button class="btn" id="pvs" type="button">Partager</button><button class="btn" id="pvx" type="button">Fermer</button></div><div id="pvb"></div></div>
 <div id="toast" role="status"></div>
 
 <script>
 {
-const COLS=['tissus','mercerie','patrons','projets','souhaits'];
-const TABS={projets:'Projets',tissus:'Tissus',mercerie:'Mercerie',patrons:'Patrons',souhaits:'Souhaits'};
-const ORDER=['projets','tissus','mercerie','patrons','souhaits'];
-const S={tissus:[],mercerie:[],patrons:[],projets:[],souhaits:[]};
+const COLS=['tissus','mercerie','patrons','projets','souhaits','panier'];
+const TABS={accueil:'Accueil',stocks:'Stocks',patrons:'Patrons',projets:'Projets',panier:'Panier',souhaits:'Souhaits'};
+const ORDER=['accueil','stocks','patrons','projets','panier','souhaits'];
+const TABOF={tissus:'stocks',mercerie:'stocks',patrons:'patrons',projets:'projets',souhaits:'souhaits'};
+const S={tissus:[],mercerie:[],patrons:[],projets:[],souhaits:[],panier:[]};
 const CATS=['Fils','Boutons','Élastiques','Fermetures éclair','Biais & rubans','Entoilage','Pressions & œillets','Dentelles','Autre'];
 const UNITS=['pièce','bobine','m','cm','paquet','plaque'];
 const STATUTS=['Idée','À faire','En cours','Terminé'];
 const WCATS=['Tissu','Mercerie','Patron','Matériel','Autre'];
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
-let tab=ORDER.includes(location.hash.slice(1))?location.hash.slice(1):'projets',ready=false;
-const filt={projets:'Actifs',tissus:'Tous',mercerie:'Tout',patrons:'Tous',souhaits:'À acheter'},qs={};
+let tab=ORDER.includes(location.hash.slice(1))?location.hash.slice(1):'accueil',ready=false,query='';
+const filt={stocks:'Tout',projets:'Actifs',patrons:'Tous',souhaits:'À acheter'};
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const num=v=>{const n=parseFloat(String(v??'').replace(',','.'));return isNaN(n)?0:n};
@@ -166,7 +223,7 @@ let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeou
 
 /* ================= Stockage dans le téléphone (IndexedDB) ================= */
 let idb;const FILES={},URLS={};let META={k:'drive',files:{}};
-function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ma-mercerie',1);r.onupgradeneeded=()=>{const d=r.result;COLS.concat(['files']).forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'k'})};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open('ma-mercerie',2);r.onupgradeneeded=()=>{const d=r.result;COLS.concat(['files']).forEach(n=>{if(!d.objectStoreNames.contains(n))d.createObjectStore(n,{keyPath:'id'})});if(!d.objectStoreNames.contains('meta'))d.createObjectStore('meta',{keyPath:'k'})};r.onsuccess=()=>{r.result.onversionchange=()=>r.result.close();res(r.result)};r.onerror=()=>rej(r.error);r.onblocked=()=>toast('Ferme les autres onglets de l’appli pour terminer la mise à jour')})}
 function tx(store,mode,fn){return new Promise((res,rej)=>{const t=idb.transaction(store,mode),out=fn(t.objectStore(store));t.oncomplete=()=>res(out&&'result' in out?out.result:undefined);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error)})}
 const getAll=st=>tx(st,'readonly',s=>s.getAll());
 const saveMeta=()=>tx('meta','readwrite',s=>s.put(JSON.parse(JSON.stringify(META)))).catch(()=>{});
@@ -183,7 +240,7 @@ function label(col,it){return col==='tissus'?[it.nom,it.couleur].filter(Boolean)
 function besoinsOf(p){return Array.isArray(p.besoins)?p.besoins:[]}
 function missing(p){
  const m=[];
- if(p.patronId){const pa=find('patrons',p.patronId);if(!pa)m.push({cat:'Patron',txt:'Patron supprimé de la bibliothèque',nom:'Patron'});else if(!pa.possede)m.push({cat:'Patron',txt:'Patron à acheter : '+pa.nom,nom:pa.nom})}
+ if(p.patronId){const pa=find('patrons',p.patronId);if(!pa)m.push({cat:'Patron',txt:'Patron supprimé de la bibliothèque',nom:'Patron'});else if(!pa.possede)m.push({cat:'Patron',txt:'Patron à acheter : '+pa.nom,nom:pa.nom,ref:pa.id})}
  else if(!p.sansPatron)m.push({cat:'Patron',txt:'Aucun patron choisi',nom:'Patron pour '+(p.nom||'projet')});
  besoinsOf(p).forEach(b=>{
   const q=num(b.qte),col=b.k==='tissu'?'tissus':'mercerie',cat=b.k==='tissu'?'Tissu':b.k==='mercerie'?'Mercerie':'Matériel';
@@ -191,7 +248,7 @@ function missing(p){
    const it=find(col,b.ref);
    if(!it){m.push({cat,txt:(b.desc||'Élément')+' (retiré du stock)',nom:b.desc||'Élément'});return}
    const have=num(col==='tissus'?it.metrage:it.quantite),u=col==='tissus'?' m':' '+(it.unite||'');
-   if(q>0&&have+1e-9<q)m.push({cat,txt:`${label(col,it)} : ${fmt(have)}${u} en stock, ${fmt(q)}${u} nécessaires`,nom:label(col,it),qte:q-have});
+   if(q>0&&have+1e-9<q)m.push({cat,txt:`${label(col,it)} : ${fmt(have)}${u} en stock, ${fmt(q)}${u} nécessaires`,nom:label(col,it),qte:Math.round((q-have)*100)/100,ref:it.id,unite:col==='tissus'?'m':it.unite});
   }else if(!b.ok){m.push({cat,txt:(b.desc||'Élément sans nom')+(q?` (${fmt(q)}${b.k==='tissu'?' m':''})`:''),nom:b.desc||'Élément',qte:q})}
  });
  return m;
@@ -199,112 +256,189 @@ function missing(p){
 function usedBy(col,id){const k=col==='tissus'?'tissu':'mercerie';return S.projets.filter(p=>p.statut!=='Terminé'&&besoinsOf(p).some(b=>b.k===k&&b.ref===id))}
 
 /* ================= Affichage ================= */
-function stats(){
- const m=S.tissus.reduce((a,t)=>a+num(t.metrage),0),r=S.projets.filter(p=>p.statut!=='Terminé'&&!missing(p).length).length;
- $('#stats').innerHTML=`<div><b>${fmt(m)}</b><span>m de tissu</span></div><div><b>${r}</b><span>projet${r>1?'s':''} prêt${r>1?'s':''}</span></div><div><b>${S.mercerie.length}</b><span>fournitures</span></div>`;
+const ICO={accueil:'<path d="m3 11 9-8 9 8M5 9.5V21h14V9.5"/>',stocks:'<path d="m12 3 8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9"/>',patrons:'<path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/>',projets:'<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',panier:'<path d="M5 8h14l1 13H4zM9 10V6a3 3 0 0 1 6 0v4"/>'};
+const toTake=()=>S.panier.filter(c=>!c.pris).length;
+function nav(){const n=toTake();$('#nav').innerHTML=ORDER.slice(0,5).map(t=>`<button type="button" data-tab="${t}" ${t===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[t]}</svg>${TABS[t]}${t==='panier'&&n?`<span class="badge">${n}<span class="vh"> à prendre</span></span>`:''}</button>`).join('')}
+const active=()=>S.projets.filter(p=>p.statut!=='Terminé');
+const readyList=()=>active().filter(p=>p.statut!=='En cours'&&!missing(p).length);
+const fabricTotal=()=>S.tissus.reduce((a,t)=>a+num(t.metrage),0);
+const inStock=cats=>S.mercerie.filter(x=>cats.includes(x.categorie));
+const FILSZIPS=['Fils','Fermetures éclair'];
+function stockFilter(f){
+ const T=S.tissus,M=S.mercerie;
+ if(f==='Tissus')return[T,[]];
+ if(f==='Boutons')return[[],inStock(['Boutons'])];
+ if(f==='Fils & zips')return[[],inStock(FILSZIPS)];
+ if(f==='Autres')return[[],M.filter(x=>x.categorie!=='Boutons'&&!FILSZIPS.includes(x.categorie))];
+ if(f==='Réservés')return[T.filter(t=>usedBy('tissus',t.id).length),M.filter(x=>usedBy('mercerie',x.id).length)];
+ if(f==='Épuisés')return[T.filter(t=>num(t.metrage)<=0),M.filter(x=>num(x.quantite)<=0)];
+ return[T,M];
 }
-const ICO={"projets": "<circle cx=\"6\" cy=\"6\" r=\"3\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><path d=\"M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12\"/>", "tissus": "<path d=\"m12 3 9 5-9 5-9-5 9-5z\"/><path d=\"m3 13 9 5 9-5\"/>", "mercerie": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"9.5\" cy=\"9.5\" r=\".8\"/><circle cx=\"14.5\" cy=\"9.5\" r=\".8\"/><circle cx=\"9.5\" cy=\"14.5\" r=\".8\"/><circle cx=\"14.5\" cy=\"14.5\" r=\".8\"/>", "patrons": "<path d=\"M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8z\"/><path d=\"M14 3v5h5M9 13h6M9 17h6\"/>", "souhaits": "<path d=\"M12 20s-7-4.4-9-8.6C1.6 8.3 3.6 5 6.8 5c2 0 3.3 1.1 5.2 3 1.9-1.9 3.2-3 5.2-3 3.2 0 5.2 3.3 3.8 6.4C19 15.6 12 20 12 20z\"/>"};
-function nav(){$('#nav').innerHTML=ORDER.map(t=>`<button type="button" data-tab="${t}" ${t===tab?'aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${ICO[t]}</svg>${TABS[t]}<span class="vh"> (${S[t].length})</span></button>`).join('')}
 function chipsFor(){
- const P=S.projets,act=P.filter(p=>p.statut!=='Terminé');
+ const P=S.projets,act=active();
  if(tab==='projets')return[['Actifs',act.length],['Prêts à coudre',act.filter(p=>!missing(p).length).length],['Il manque',act.filter(p=>missing(p).length).length],['En cours',P.filter(p=>p.statut==='En cours').length],['Terminés',P.filter(p=>p.statut==='Terminé').length]];
- if(tab==='tissus')return[['Tous',S.tissus.length],['En stock',S.tissus.filter(t=>num(t.metrage)>0).length],['Réservés',S.tissus.filter(t=>usedBy('tissus',t.id).length).length],['Épuisés',S.tissus.filter(t=>num(t.metrage)<=0).length]];
- if(tab==='mercerie')return[['Tout',S.mercerie.length],...CATS.map(c=>[c,S.mercerie.filter(x=>x.categorie===c).length]).filter(x=>x[1]),['Épuisé',S.mercerie.filter(x=>num(x.quantite)<=0).length]];
+ if(tab==='stocks')return['Tout','Tissus','Boutons','Fils & zips','Autres','Réservés','Épuisés'].map(f=>[f,stockFilter(f).reduce((a,l)=>a+l.length,0)]);
  if(tab==='patrons')return[['Tous',S.patrons.length],['Patrons',S.patrons.filter(p=>p.type!=='Tuto').length],['Tutos',S.patrons.filter(p=>p.type==='Tuto').length],['Avec PDF',S.patrons.filter(p=>p.pdf).length],['À acheter',S.patrons.filter(p=>!p.possede).length]];
- return[['À acheter',S.souhaits.filter(w=>!w.achete).length],...WCATS.map(c=>[c,S.souhaits.filter(w=>!w.achete&&w.categorie===c).length]).filter(x=>x[1]),['Achetés',S.souhaits.filter(w=>w.achete).length]];
+ if(tab==='souhaits')return[['À acheter',S.souhaits.filter(w=>!w.achete).length],...WCATS.map(c=>[c,S.souhaits.filter(w=>!w.achete&&w.categorie===c).length]).filter(x=>x[1]),['Achetés',S.souhaits.filter(w=>w.achete).length]];
+ return[];
 }
-function bar(){
- const ph={projets:'Chercher un projet…',tissus:'Chercher : lin, bleu, viscose…',mercerie:'Chercher : élastique, rouge, 2 cm…',patrons:'Chercher un patron ou un tuto…',souhaits:'Chercher un souhait…'};
- $('#bar').innerHTML=`<h2>${TABS[tab]}</h2><input class="srch" id="q" type="search" placeholder="${ph[tab]}" value="${esc(qs[tab]||'')}" aria-label="Rechercher dans ${TABS[tab].toLowerCase()}"><div class="chips" id="chips" role="group" aria-label="Filtres"></div><p class="sum" id="sum"></p>`;
- chips();
+const secHead=(t,sub,extra,cls)=>`<div class="sech ${cls||''}"><div><h2>${t}</h2><p>${sub}</p></div>${extra||''}</div>`;
+function headHTML(){
+ if(query||tab==='accueil')return '';
+ const add=(col,l,cls)=>`<button type="button" class="btn ${cls}" data-new="${col}">+ ${l}</button>`;
+ const n=toTake();
+ const h={
+  stocks:()=>secHead('Stocks &amp; Mercerie','Ajuste tes métrages et tes quantités',add('tissus','Ajouter','vio')),
+  patrons:()=>secHead('Bibliothèque de patrons','Compatibilité avec ton stock',add('patrons','Patron','rose'),'pk'),
+  projets:()=>secHead('Suivi des projets','Coche les étapes de couture accomplies'),
+  panier:()=>secHead('Mon panier','Coche tes achats, puis range-les dans ton stock',`<span class="count" id="cartcount">${n} article${n>1?'s':''}</span>`,'pk'),
+  souhaits:()=>secHead('Liste de souhaits','Ce qui te fait envie',add('souhaits','Souhait','rose'),'pk')
+ }[tab]();
+ const c=chipsFor();
+ return h+(c.length?`<div class="chips" role="group" aria-label="Filtres">${c.map(([f,n])=>`<button type="button" class="chip" data-f="${esc(f)}" aria-pressed="${filt[tab]===f}">${esc(f)} · ${n}</button>`).join('')}</div>`:'')+'<p class="sum" id="sum"></p>';
 }
-function chips(){$('#chips').innerHTML=chipsFor().map(([c,n])=>`<button type="button" class="chip" data-f="${esc(c)}" aria-pressed="${filt[tab]===c}">${esc(c)} · ${n}</button>`).join('')}
-function match(o){const q=norm(qs[tab]);if(!q)return true;const txt=norm(Object.values(o).filter(v=>typeof v==='string'||typeof v==='number').join(' ')+' '+(tab==='projets'?(find('patrons',o.patronId)||{}).nom:''));return q.split(/\s+/).every(w=>txt.includes(w))}
-function thumb(o,fb){return o.photo&&furl(o.photo)?`<img class="th" src="${furl(o.photo)}" alt="" loading="lazy">`:`<div class="th" style="${o.hex?'background:'+esc(o.hex):''}">${o.hex?'':esc(fb||(o.nom||'?').slice(0,1).toUpperCase())}</div>`}
+const sum=t=>{const e=$('#sum');if(e)e.textContent=t};
+function match(o){const q=norm(query);if(!q)return true;const txt=norm(Object.values(o).filter(v=>typeof v==='string'||typeof v==='number').join(' ')+' '+(o.patronId?(find('patrons',o.patronId)||{}).nom:''));return q.split(/\s+/).every(w=>txt.includes(w))}
+function thumb(o,fb){return o.photo&&furl(o.photo)?`<img class="th" src="${furl(o.photo)}" alt="" loading="lazy">`:`<div class="th" style="${o.hex?'background-color:'+esc(o.hex):''}">${o.hex?'':esc(fb||(o.nom||'?').slice(0,1).toUpperCase())}</div>`}
 function emptyMsg(t,s){return `<div class="empty"><b>${t}</b>${s}</div>`}
 const pdfBtn=(id,lbl,pri)=>id&&FILES[id]?`<button type="button" class="btn ${pri?'pri':''}" data-pdf="${esc(id)}">${lbl}</button>`:'';
+const editBtn=(col,id)=>`<button type="button" class="btn" data-edit="${col}" data-id="${id}">Modifier</button>`;
 
+/* ---------- étapes de couture ---------- */
+const ETAPES=['Décalquage & découpe des pièces','Assemblage','Montage des finitions','Boutons & ourlet'];
+const stepsOf=p=>Array.isArray(p.etapes)&&p.etapes.length?p.etapes:ETAPES.map(t=>({t,ok:false}));
+const stepPct=p=>{const L=stepsOf(p);return Math.round(L.filter(e=>e.ok).length/L.length*100)};
+function stepsHTML(p){
+ return `<div class="bar" role="img" aria-label="${stepPct(p)} % des étapes faites"><i style="width:${stepPct(p)}%"></i></div><ul class="steps">${stepsOf(p).map((e,i)=>`<li><label class="ck"><input type="checkbox" data-step="${p.id}" data-i="${i}" ${e.ok?'checked':''}><span>${esc(e.t)}</span></label></li>`).join('')}</ul>`;
+}
+function besoinTxt(b){const col=b.k==='tissu'?'tissus':'mercerie',it=b.ref&&b.k!=='autre'?find(col,b.ref):null;return esc((it?label(col,it):b.desc)||'?')+(num(b.qte)?' ('+fmt(b.qte)+(b.k==='tissu'?' m':it&&it.unite?' '+esc(it.unite):'')+')':'')}
+
+function projetRow(p){
+ const m=missing(p),pa=find('patrons',p.patronId),done=p.statut==='Terminé';
+ const bs=besoinsOf(p).map(besoinTxt).join(', ');
+ const fin=done&&p.photoFin&&furl(p.photoFin),sm=!fin&&p.photo&&furl(p.photo);
+ return `<article class="card ${sm?'':'np'}">${sm?thumb(p):''}<div>
+  <h3>${esc(p.nom||'Sans nom')}</h3>
+  <span class="pill">${esc(p.statut||'Idée')}</span>${pa&&pa.marque?`<span class="pill">${esc(pa.marque)}</span>`:''}${done?(p.fini?`<span class="pill ok">fini le ${esc(p.fini)}</span>`:''):m.length?`<span class="pill pk">${m.length} manque${m.length>1?'s':''}</span>`:'<span class="pill ok">Prêt à coudre</span>'}</div>
+  ${done?'<span></span>':`<span class="pct">${stepPct(p)} %</span>`}
+  <div class="full">${fin?`<img class="big" src="${fin}" alt="Réalisation : ${esc(p.nom)}" loading="lazy">`:''}
+  <div class="meta">${pa?'Patron : '+esc(pa.nom):p.sansPatron?'Sans patron':'Pas de patron'}${bs?'<br>Matériel : '+bs:''}</div>
+  ${done?'':stepsHTML(p)}
+  ${done?'':m.length?`<div class="miss"><b>Il manque :</b><ul>${m.map(x=>`<li>${esc(x.txt)}</li>`).join('')}</ul></div>`:'<div class="good">Tout le matériel est là ✓</div>'}</div>
+  <div class="row">${editBtn('projets',p.id)}
+  ${pa?pdfBtn(pa.pdf,'PDF du patron'):''}
+  ${!done&&m.length?`<button type="button" class="btn pk" data-missing="${p.id}">Ajouter les manquants…</button>`:''}
+  ${done?(fin?'':`<button type="button" class="btn pri" data-done="${p.id}">Ajouter la photo finale</button>`):`<button type="button" class="btn go" data-done="${p.id}">Terminé</button>`}</div></article>`;
+}
 function listProjets(){
- const f=filt.projets;
+ const f=query?'Tous':filt.projets;
  const L=S.projets.filter(match).filter(p=>{const m=missing(p).length,done=p.statut==='Terminé';
   return f==='Actifs'?!done:f==='Prêts à coudre'?!done&&!m:f==='Il manque'?!done&&m:f==='En cours'?p.statut==='En cours':f==='Terminés'?done:true});
  const rank={'En cours':0,'À faire':1,'Idée':2,'Terminé':3};L.sort((a,b)=>(rank[a.statut]??2)-(rank[b.statut]??2)||byName(a,b));
- $('#sum').textContent='';
  if(!L.length)return emptyMsg(S.projets.length?'Aucun projet ici':'Aucun projet pour l’instant','Crée un projet, choisis un patron et associe tes tissus et fournitures.');
- return L.map(p=>{
-  const m=missing(p),pa=find('patrons',p.patronId),done=p.statut==='Terminé';
-  const bs=besoinsOf(p).map(b=>{const col=b.k==='tissu'?'tissus':'mercerie',it=b.ref&&b.k!=='autre'?find(col,b.ref):null;return esc((it?label(col,it):b.desc)||'?')+(num(b.qte)?' ('+fmt(b.qte)+(b.k==='tissu'?' m':it&&it.unite?' '+esc(it.unite):'')+')':'')}).join(', ');
-  const fin=done&&p.photoFin&&furl(p.photoFin),sm=!fin&&p.photo&&furl(p.photo);
-  return `<article class="card ${sm?'':'np'}">${sm?thumb(p):''}<div>${fin?`<img class="big" src="${fin}" alt="Réalisation : ${esc(p.nom)}" loading="lazy">`:''}
-  <h3>${esc(p.nom||'Sans nom')}</h3>
-  <div><span class="pill">${esc(p.statut||'Idée')}</span>${done?(p.fini?`<span class="pill ok">fini le ${esc(p.fini)}</span>`:''):m.length?`<span class="pill">${m.length} manque${m.length>1?'s':''}</span>`:'<span class="pill ok">Prêt à coudre</span>'}</div>
-  <div class="meta" style="margin-top:6px">${pa?'Patron : '+esc(pa.nom):p.sansPatron?'Sans patron':'Pas de patron'}${bs?'<br>Matériel : '+bs:''}</div>
-  ${done?'':m.length?`<div class="miss"><b>Il manque :</b><ul>${m.map(x=>`<li>${esc(x.txt)}</li>`).join('')}</ul></div>`:'<div class="good">Tout le matériel est là ✓</div>'}
-  <div class="row"><button type="button" class="btn" data-edit="projets" data-id="${p.id}">Modifier</button>
-  ${pa?pdfBtn(pa.pdf,'PDF du patron'):''}
-  ${!done&&m.length?`<button type="button" class="btn" data-wish="${p.id}">Manquants → souhaits</button>`:''}
-  ${done?(fin?'':`<button type="button" class="btn pri" data-done="${p.id}">Ajouter la photo finale</button>`):`<button type="button" class="btn pri" data-done="${p.id}">Terminé</button>`}</div></div></article>`}).join('');
+ return L.map(projetRow).join('');
 }
-function listTissus(){
- const f=filt.tissus;
- const L=S.tissus.filter(match).filter(t=>f==='En stock'?num(t.metrage)>0:f==='Épuisés'?num(t.metrage)<=0:f==='Réservés'?usedBy('tissus',t.id).length:true).sort(byName);
- $('#sum').textContent=L.length?`${L.length} tissu${L.length>1?'s':''} · ${fmt(L.reduce((a,t)=>a+num(t.metrage),0))} m au total`:'';
- if(!L.length)return emptyMsg(S.tissus.length?'Aucun tissu ici':'Ta bibliothèque de tissus est vide','Ajoute ton premier coupon avec une photo, sa matière, sa laize et son métrage.');
- return L.map(t=>{const u=usedBy('tissus',t.id),need=u.reduce((a,p)=>a+besoinsOf(p).filter(b=>b.k==='tissu'&&b.ref===t.id).reduce((s,b)=>s+num(b.qte),0),0);
-  return `<article class="card">${thumb(t)}<div><h3>${esc(t.nom||'Sans nom')}</h3>
+function tissuRow(t){
+ const u=usedBy('tissus',t.id),need=u.reduce((a,p)=>a+besoinsOf(p).filter(b=>b.k==='tissu'&&b.ref===t.id).reduce((s,b)=>s+num(b.qte),0),0);
+ return `<article class="card">${thumb(t)}<div><h3>${esc(t.nom||'Sans nom')}</h3>
   <div class="meta">${[t.matiere,t.couleur,t.motif,t.laize?'laize '+fmt(t.laize)+' cm':''].filter(Boolean).map(esc).join(' · ')}</div>
-  ${u.length?`<div class="meta" style="margin-top:4px">Prévu pour : ${u.map(p=>esc(p.nom)).join(', ')}${need>num(t.metrage)+1e-9?` <span class="pill">${fmt(need)} m demandés</span>`:''}</div>`:''}
-  ${num(t.metrage)<=0?'<span class="pill out">Épuisé</span>':''}
-  <div class="row"><div class="qty"><button type="button" data-inc="tissus" data-id="${t.id}" data-d="-0.1" aria-label="Retirer 10 cm de ${esc(t.nom)}">−</button><b>${fmt(t.metrage)} m</b><button type="button" data-inc="tissus" data-id="${t.id}" data-d="0.1" aria-label="Ajouter 10 cm à ${esc(t.nom)}">+</button></div>
-  <button type="button" class="btn" data-edit="tissus" data-id="${t.id}">Modifier</button></div></div></article>`}).join('');
+  ${num(t.metrage)<=0?'<span class="pill out">Épuisé</span>':''}</div>
+  <div class="qty"><button type="button" data-inc="tissus" data-id="${t.id}" data-d="-0.1" aria-label="Retirer 10 cm de ${esc(t.nom)}">−</button><b>${fmt(t.metrage)} m</b><button type="button" data-inc="tissus" data-id="${t.id}" data-d="0.1" aria-label="Ajouter 10 cm à ${esc(t.nom)}">+</button></div>
+  ${u.length?`<div class="meta full">Prévu pour : <b>${u.map(p=>esc(p.nom)).join(', ')}</b>${need>num(t.metrage)+1e-9?` <span class="pill pk">${fmt(need)} m demandés</span>`:''}</div>`:''}
+  <div class="row">${editBtn('tissus',t.id)}${cartBtn('tissus',t.id,label('tissus',t))}</div></article>`;
 }
-function listMercerie(){
- const f=filt.mercerie;
- const L=S.mercerie.filter(match).filter(x=>f==='Tout'?true:f==='Épuisé'?num(x.quantite)<=0:x.categorie===f).sort((a,b)=>String(a.categorie||'').localeCompare(b.categorie||'','fr')||byName(a,b));
- $('#sum').textContent=L.length?`${L.length} référence${L.length>1?'s':''}`:'';
- if(!L.length)return emptyMsg(S.mercerie.length?'Rien dans cette catégorie':'Ta boîte de mercerie est vide','Ajoute tes fils, boutons, élastiques, fermetures, biais…');
- return L.map(x=>{const step=x.unite==='m'?0.1:x.unite==='cm'?5:1,u=usedBy('mercerie',x.id);
-  return `<article class="card">${thumb(x,(x.categorie||'?').slice(0,1))}<div><h3>${x.hex?`<span class="sw" style="background:${esc(x.hex)}"></span>`:''}${esc(x.nom||x.categorie||'Sans nom')}</h3>
+function mercRow(x){
+ const step=x.unite==='m'?0.1:x.unite==='cm'?5:1,u=usedBy('mercerie',x.id);
+ return `<article class="card">${thumb(x,(x.categorie||'?').slice(0,1))}<div><h3>${x.hex?`<span class="sw" style="background:${esc(x.hex)}"></span>`:''}${esc(x.nom||x.categorie||'Sans nom')}</h3>
   <div class="meta">${[x.categorie,x.couleur,x.taille].filter(Boolean).map(esc).join(' · ')}</div>
-  ${u.length?`<div class="meta" style="margin-top:4px">Prévu pour : ${u.map(p=>esc(p.nom)).join(', ')}</div>`:''}
-  ${num(x.quantite)<=0?'<span class="pill out">Épuisé</span>':''}
-  <div class="row"><div class="qty"><button type="button" data-inc="mercerie" data-id="${x.id}" data-d="-${step}" aria-label="Retirer ${step} ${esc(x.unite||'')} de ${esc(x.nom||x.categorie)}">−</button><b>${fmt(x.quantite)} ${esc(x.unite||'')}</b><button type="button" data-inc="mercerie" data-id="${x.id}" data-d="${step}" aria-label="Ajouter ${step} ${esc(x.unite||'')} à ${esc(x.nom||x.categorie)}">+</button></div>
-  <button type="button" class="btn" data-edit="mercerie" data-id="${x.id}">Modifier</button></div></div></article>`}).join('');
+  ${num(x.quantite)<=0?'<span class="pill out">Épuisé</span>':''}</div>
+  <div class="qty"><button type="button" data-inc="mercerie" data-id="${x.id}" data-d="-${step}" aria-label="Retirer ${step} ${esc(x.unite||'')} de ${esc(x.nom||x.categorie)}">−</button><b>${fmt(x.quantite)} ${esc(x.unite||'')}</b><button type="button" data-inc="mercerie" data-id="${x.id}" data-d="${step}" aria-label="Ajouter ${step} ${esc(x.unite||'')} à ${esc(x.nom||x.categorie)}">+</button></div>
+  ${u.length?`<div class="meta full">Prévu pour : <b>${u.map(p=>esc(p.nom)).join(', ')}</b></div>`:''}
+  <div class="row">${editBtn('mercerie',x.id)}${cartBtn('mercerie',x.id,label('mercerie',x))}</div></article>`;
 }
+function listStocks(){
+ const[T0,M0]=query?[S.tissus,S.mercerie]:stockFilter(filt.stocks);
+ const T=T0.filter(match).sort(byName),M=M0.filter(match).sort((a,b)=>String(a.categorie||'').localeCompare(b.categorie||'','fr')||byName(a,b));
+ sum(T.length?`${T.length} tissu${T.length>1?'s':''} · ${fmt(T.reduce((a,t)=>a+num(t.metrage),0))} m au total`:'');
+ if(!T.length&&!M.length)return emptyMsg(S.tissus.length||S.mercerie.length?'Rien ici':'Ton stock est vide','Ajoute tes coupons de tissu, fils, boutons, fermetures…');
+ return T.map(tissuRow).join('')+M.map(mercRow).join('');
+}
+/* Part du matériel déjà en stock pour un projet */
+function readiness(p){const total=besoinsOf(p).length+(p.sansPatron?0:1);return total?Math.max(0,Math.round((total-missing(p).length)/total*100)):100}
 function listPatrons(){
- const f=filt.patrons;
+ const f=query?'Tous':filt.patrons;
  const L=S.patrons.filter(match).filter(p=>f==='Patrons'?p.type!=='Tuto':f==='Tutos'?p.type==='Tuto':f==='Avec PDF'?p.pdf:f==='À acheter'?!p.possede:true).sort(byName);
- $('#sum').textContent='';
  if(!L.length)return emptyMsg(S.patrons.length?'Aucun patron ici':'Aucun patron pour l’instant','Ajoute tes patrons et tutos, avec leur PDF pour les ouvrir d’ici, même hors connexion.');
- return L.map(p=>{const pr=S.projets.filter(x=>x.patronId===p.id);
-  return `<article class="card">${thumb(p)}<div><h3>${esc(p.nom||'Sans nom')}</h3>
-  <div><span class="pill">${esc(p.type||'Patron')}</span>${p.possede?'':'<span class="pill">À acheter</span>'}</div>
-  <div class="meta" style="margin-top:4px">${[p.marque,p.categorie,p.tailles?'tailles '+p.tailles:'',p.metrage?'métrage '+p.metrage:''].filter(Boolean).map(esc).join(' · ')}</div>
-  ${pr.length?`<div class="meta">Projets : ${pr.map(x=>esc(x.nom)).join(', ')}</div>`:''}
+ return L.map(p=>{const pr=S.projets.filter(x=>x.patronId===p.id),act=pr.filter(x=>x.statut!=='Terminé'),pc=act.length?Math.max(...act.map(readiness)):null,ph=p.photo&&furl(p.photo);
+  return `<article class="card ${ph?'':'np'}">${ph?thumb(p):''}<div><h3>${esc(p.nom||'Sans nom')}</h3>
+  <span class="pill">${esc(p.type||'Patron')}</span>
+  <div class="meta">${[p.marque,p.categorie,p.tailles?'tailles '+p.tailles:'',p.metrage?'métrage '+p.metrage:''].filter(Boolean).map(esc).join(' • ')}</div>
+  ${pr.length?`<div class="meta">Projets : <b>${pr.map(x=>esc(x.nom)).join(', ')}</b></div>`:''}</div>
+  ${!p.possede?'<span class="pill pk">À acheter</span>':pc===null?'<span></span>':`<span class="pill ${pc===100?'ok':'pk'}">${pc} % prêt</span>`}
   <div class="row">${pdfBtn(p.pdf,'Ouvrir le PDF',1)}
-  <button type="button" class="btn" data-newproj="${p.id}">Nouveau projet</button><button type="button" class="btn" data-edit="patrons" data-id="${p.id}">Modifier</button></div></div></article>`}).join('');
+  <button type="button" class="btn" data-newproj="${p.id}">Nouveau projet</button>${editBtn('patrons',p.id)}</div></article>`}).join('');
 }
 function listSouhaits(){
- const f=filt.souhaits,pr={Haute:0,Moyenne:1,Basse:2};
- const L=S.souhaits.filter(match).filter(w=>f==='Achetés'?w.achete:f==='À acheter'?!w.achete:!w.achete&&w.categorie===f).sort((a,b)=>(pr[a.priorite]??1)-(pr[b.priorite]??1)||byName(a,b));
+ const f=query?null:filt.souhaits,pr={Haute:0,Moyenne:1,Basse:2};
+ const L=S.souhaits.filter(match).filter(w=>f===null?true:f==='Achetés'?w.achete:f==='À acheter'?!w.achete:!w.achete&&w.categorie===f).sort((a,b)=>(pr[a.priorite]??1)-(pr[b.priorite]??1)||byName(a,b));
  const tot=L.filter(w=>!w.achete).reduce((a,w)=>a+num(w.prix),0);
- $('#sum').textContent=tot?`Budget estimé : ${fmt(tot)} €`:'';
+ sum(tot?`Budget estimé : ${fmt(tot)} €`:'');
  if(!L.length)return emptyMsg(S.souhaits.length?'Rien ici':'Aucun souhait pour l’instant','Note les tissus, patrons et fournitures qui te font envie, ou envoie ici ce qui manque à un projet.');
  return L.map(w=>`<article class="card np"><div><h3>${esc(w.nom||'Sans nom')}</h3>
-  <div><span class="pill">${esc(w.categorie||'Autre')}</span>${w.priorite?`<span class="pill">${esc(w.priorite)}</span>`:''}${w.achete?'<span class="pill ok">Acheté</span>':''}</div>
-  <div class="meta" style="margin-top:4px">${[w.prix?fmt(w.prix)+' €':'',w.notes].filter(Boolean).map(esc).join(' · ')}</div>
+  <span class="pill">${esc(w.categorie||'Autre')}</span>${w.priorite?`<span class="pill pk">${esc(w.priorite)}</span>`:''}${w.achete?'<span class="pill ok">Acheté</span>':''}
+  <div class="meta">${[w.prix?fmt(w.prix)+' €':'',w.notes].filter(Boolean).map(esc).join(' · ')}</div></div>
   <div class="row">${/^https:\/\//.test(w.lien||'')?`<a class="btn" href="${esc(w.lien)}" target="_blank" rel="noopener">Voir le lien<span class="vh"> (nouvel onglet)</span></a>`:''}
-  ${w.achete?'':`<button type="button" class="btn pri" data-buy="${w.id}">Acheté → stock</button>`}<button type="button" class="btn" data-edit="souhaits" data-id="${w.id}">Modifier</button></div></div></article>`).join('');
+  ${w.achete?'':`<button type="button" class="btn pri" data-buy="${w.id}">Acheté → stock</button><button type="button" class="btn pk" data-cwish="${w.id}">+ Panier</button>`}${editBtn('souhaits',w.id)}</div></article>`).join('');
 }
-const LIST={projets:listProjets,tissus:listTissus,mercerie:listMercerie,patrons:listPatrons,souhaits:listSouhaits};
+
+/* ---------- accueil ---------- */
+const missKey=m=>m.ref||norm(m.cat==='Patron'&&!m.nom.startsWith('Patron')?'Patron : '+m.nom:m.nom);
+function listAccueil(){
+ const ready=readyList(),cur=active().filter(p=>p.statut==='En cours'),lack=active().flatMap(p=>missing(p).map(m=>({p,m})));
+ const stat=(go,cls,v,l)=>`<button type="button" class="${cls}" data-go="${go}"><b>${v}</b>${l}</button>`;
+ let h=`<div class="stats">${stat('stocks:Tissus','',fmt(fabricTotal())+' m','Tissus')}${stat('projets:Prêts à coudre','g',ready.length,'Prêts à coudre')}${stat('projets:Il manque','p',lack.length,'Manquants')}</div>`;
+ h+=`<div class="band ok"><h2>● Prêts à être réalisés</h2><span>100 % en stock</span></div>`;
+ h+=ready.length?ready.map(p=>{const pa=find('patrons',p.patronId);
+  return `<article class="card ok">${thumb(p.photo?p:pa&&pa.photo?pa:{nom:p.nom})}<div>${pa&&pa.marque?`<div class="kicker">${esc(pa.marque)}</div>`:''}<h3>${esc(p.nom||'Sans nom')}</h3>${besoinsOf(p).map(b=>`<div class="meta">✓ ${besoinTxt(b)}</div>`).join('')}</div><span></span>
+  <div class="row"><button type="button" class="btn go" data-start="${p.id}">Lancer le projet</button>${editBtn('projets',p.id)}</div></article>`}).join(''):'<p class="pad meta">Aucun projet prêt à démarrer pour l’instant.</p>';
+ h+=`<div class="band"><h2>En cours sur la table</h2></div>`;
+ h+=cur.length?cur.map(p=>{const pa=find('patrons',p.patronId);
+  return `<article class="card np"><div><h3>${esc(p.nom||'Sans nom')}</h3>${pa&&pa.marque?`<span class="pill">${esc(pa.marque)}</span>`:''}<div class="meta">${besoinsOf(p).map(besoinTxt).join(', ')}</div></div><span class="pct">${stepPct(p)} %</span>
+  <div class="full">${stepsHTML(p)}</div><div class="row"><button type="button" class="btn go" data-done="${p.id}">Terminé</button>${editBtn('projets',p.id)}</div></article>`}).join(''):'<p class="pad meta">Rien sur la table pour le moment.</p>';
+ h+=`<div class="band"><h2>Ce qu’il manque pour tes projets</h2></div>`;
+ h+=lack.length?lack.map(({p,m})=>{const key=missKey(m),c=S.panier.find(c=>(c.projets||[]).includes(p.id)&&(m.ref?c.ref===m.ref:norm(c.nom)===key));
+  return `<article class="card np"><div><h3>${esc(m.txt)}</h3><div class="meta">Pour <b>${esc(p.nom||'projet')}</b></div></div>${c?'<button type="button" class="btn" disabled>✓ Dans le panier</button>':`<button type="button" class="btn pk" data-cproj="${p.id}" data-key="${esc(key)}">+ Panier</button>`}</article>`}).join(''):'<p class="pad meta">Il ne manque rien.</p>';
+ h+=`<div class="pad"><button type="button" class="btn" data-go="souhaits">Ma liste de souhaits (${S.souhaits.filter(w=>!w.achete).length})</button></div>`;
+ return h;
+}
+function listPanier(){return `<form id="cartq"><input class="srch" name="nom" placeholder="ex. fil rouge, puis Entrée" aria-label="Ajouter un article" enterkeyhint="done" autocomplete="off"><button type="submit" class="btn rose">Ajouter</button></form><div class="pad"><button type="button" class="btn" id="cnew">+ Article détaillé</button></div><div id="cart">${cartHTML()}</div>`}
+function listSearch(){
+ const part=(t,n,fn)=>n?`<div class="band"><h2>${t}</h2></div>${fn()}`:'';
+ const h=part('Stock',[...S.tissus,...S.mercerie].filter(match).length,listStocks)+part('Patrons',S.patrons.filter(match).length,listPatrons)+part('Projets',S.projets.filter(match).length,listProjets)+part('Souhaits',S.souhaits.filter(match).length,listSouhaits);
+ return h||emptyMsg('Aucun résultat','Essaie un autre mot.');
+}
+const LIST={accueil:listAccueil,stocks:listStocks,patrons:listPatrons,projets:listProjets,panier:listPanier,souhaits:listSouhaits};
+const drawList=()=>{$('#list').innerHTML=query?listSearch():LIST[tab]()};
 function render(){
  if(!ready)return;
- stats();nav();
- if(!$('#q'))bar();else chips();
- $('#fab').textContent='+ '+{projets:'Projet',tissus:'Tissu',mercerie:'Fourniture',patrons:'Patron',souhaits:'Souhait'}[tab];
- $('#list').innerHTML=LIST[tab]();
+ const a=document.activeElement,d=a&&a.dataset||{},f=d.f,st=d.step?[d.step,d.i]:null;
+ nav();$('#bar').innerHTML=headHTML();drawList();
+ if(f){const b=[...document.querySelectorAll('.chip')].find(x=>x.dataset.f===f);b&&b.focus({preventScroll:true})}
+ if(st){const b=[...document.querySelectorAll('[data-step]')].find(x=>x.dataset.step===st[0]&&x.dataset.i===st[1]);b&&b.focus({preventScroll:true})}
 }
-function go(t,f){tab=t;if(!backing&&!modalH)try{history.replaceState(history.state,'','#'+t)}catch(e){}$('#bar').innerHTML='';render();scrollTo(0,0);document.title=TABS[t]+' · Ma mercerie'}
+function clearSearch(){query='';$('#q').value=''}
+function go(t,f){tab=t;clearSearch();if(f)filt[t]=f;if(!backing&&!modalH)try{history.replaceState(history.state,'','#'+t)}catch(e){}render();scrollTo(0,0);document.title=TABS[t]+' · Ma mercerie'}
+function menu(){
+ const cur=active().filter(p=>p.statut==='En cours').length;
+ const it=(go,ic,l,n)=>`<button type="button" class="mi" data-go="${go}"><i aria-hidden="true">${ic}</i><span>${l}</span>${n!==undefined?`<em>${n}</em>`:''}</button>`;
+ sheet(`<div class="mh"><p class="lbl">Menu de l’atelier</p><div class="who"><div class="av" aria-hidden="true">MM</div><div><h2>Ma mercerie</h2><div class="meta">${S.patrons.length} patron${S.patrons.length>1?'s':''} • ${fmt(fabricTotal())} m en stock</div></div></div></div>
+ ${it('accueil','🏠','Tableau de bord')}
+ <p class="mgroup">Inventaire &amp; mercerie</p>${it('stocks:Tissus','🧵','Tissus &amp; coupons',fmt(fabricTotal())+' m')}${it('stocks:Tout','🔘','Boutons &amp; mercerie',S.mercerie.length+' réf.')}${it('patrons','📐','Bibliothèque de patrons',S.patrons.length)}
+ <p class="mgroup">Couture &amp; préparation</p>${it('projets:Prêts à coudre','✨','Projets prêts à coudre',readyList().length)}${it('projets:En cours','✂️','Projets en cours',cur)}${it('panier','🛍️','Mon panier',toTake())}${it('souhaits','💗','Liste de souhaits',S.souhaits.filter(w=>!w.achete).length)}
+ <p class="mgroup" id="thl">Apparence</p><div class="seg themes" role="group" aria-labelledby="thl">${[['auto','Automatique'],['light','Clair'],['dark','Sombre']].map(([v,l])=>`<button type="button" data-theme-set="${v}" aria-pressed="${savedTheme()===v}">${l}</button>`).join('')}</div>
+ <p class="mgroup">Outils</p><button type="button" class="mi" id="setb"><i aria-hidden="true">⚙️</i><span>Sauvegarde &amp; Drive</span></button>`);
+ $('#ov').classList.add('drawer');
+}
 
 /* ================= Formulaires ================= */
 const F={
@@ -312,7 +446,7 @@ const F={
  mercerie:[['categorie','Catégorie','sel',CATS],['nom','Nom / référence','text','ex. Gütermann 800, bouton nacre'],['couleur','Couleur','text'],['hex','Teinte','color'],['quantite','Quantité','num'],['unite','Unité','sel',UNITS],['taille','Taille / largeur','text','ex. 2 cm, 15 mm, 50 cm'],['photo','Photo','image'],['notes','Notes','area']],
  patrons:[['nom','Nom','text'],['type','Type','sel',['Patron','Tuto']],['marque','Marque / créatrice','text'],['categorie','Vêtement / objet','text','robe, veste, sac…'],['tailles','Tailles','text'],['metrage','Métrage conseillé','text','ex. 2,40 m en 140 cm'],['fournitures','Fournitures indiquées','area'],['possede','Je l’ai déjà','check'],['pdf','PDF du patron ou du tuto','pdf'],['photo','Photo','image'],['notes','Notes','area']],
  souhaits:[['nom','Quoi ?','text'],['categorie','Catégorie','sel',WCATS],['priorite','Priorité','sel',['Haute','Moyenne','Basse']],['prix','Prix estimé (€)','num'],['lien','Lien (https://…)','text'],['notes','Notes','area']],
- projets:[['nom','Nom du projet','text'],['statut','Statut','sel',STATUTS],['patronId','Patron','patron'],['sansPatron','Pas besoin de patron','check'],['besoins','Matériel nécessaire','besoins'],['photo','Photo / inspiration','image'],['photoFin','Photo de la réalisation','image'],['notes','Notes','area']]
+ projets:[['nom','Nom du projet','text'],['statut','Statut','sel',STATUTS],['patronId','Patron','patron'],['sansPatron','Pas besoin de patron','check'],['besoins','Matériel nécessaire','besoins'],['etapes','Étapes de couture (une par ligne)','etapes'],['photo','Photo / inspiration','image'],['photoFin','Photo de la réalisation','image'],['notes','Notes','area']]
 };
 const TITLES={tissus:'tissu',mercerie:'fourniture',patrons:'patron',souhaits:'souhait',projets:'projet'};
 let FS=null,FC=null,isNew=false,formFiles=[];
@@ -320,6 +454,7 @@ function field([k,l,t,o]){
  const v=FS[k];
  if(t==='text')return `<label class="f"><span>${l}${k==='nom'&&FC!=='mercerie'?' <span class="req" aria-hidden="true">*</span>':''}</span><input name="${k}" ${k==='nom'&&FC!=='mercerie'?'aria-required="true"':''} value="${esc(v)}" ${o?`placeholder="${esc(o)}"`:''} autocomplete="off"></label>`;
  if(t==='num')return `<label class="f"><span>${l}</span><input name="${k}" inputmode="decimal" value="${v==null||v===''?'':esc(String(v).replace('.',','))}"></label>`;
+ if(t==='etapes')return `<label class="f"><span>${l}</span><textarea name="${k}">${esc(stepsOf(FS).map(e=>e.t).join('\n'))}</textarea></label>`;
  if(t==='area')return `<label class="f"><span>${l}</span><textarea name="${k}">${esc(v)}</textarea></label>`;
  if(t==='sel')return `<label class="f"><span>${l}</span><select name="${k}">${o.map(x=>`<option ${x===v?'selected':''}>${esc(x)}</option>`).join('')}</select></label>`;
  if(t==='check')return `<label class="ck"><input type="checkbox" name="${k}" ${v?'checked':''}>${l}</label>`;
@@ -350,11 +485,12 @@ function modalOpen(el){if(!modalH){lastFocus=document.activeElement;try{history.
 function modalClosed(){if($('#ov').hidden&&$('#pv').hidden){['hdr','main','nav','fab'].forEach(i=>{const n=document.getElementById(i);if(n)n.inert=false});document.body.style.overflow='';if(modalH){modalH=false;backing=true;history.back()}if(lastFocus&&document.contains(lastFocus))lastFocus.focus();else{const c=document.querySelector('#nav [aria-current]');c&&c.focus()}lastFocus=null}}
 addEventListener('popstate',()=>{if(backing){backing=false;if(location.hash.slice(1)!==tab)try{history.replaceState(history.state,'','#'+tab)}catch(e){}return}if(modalH){modalH=false;if(!$('#pv').hidden)closePdf();else if(!$('#ov').hidden)closeSheet()}});
 document.addEventListener('keydown',e=>{if(e.key!=='Tab')return;const box=!$('#pv').hidden?$('#pv'):!$('#ov').hidden?$('#sheet'):null;if(!box)return;const f=[...box.querySelectorAll('button,a[href],input:not([type=hidden]),select,textarea,[tabindex]:not([tabindex="-1"])')].filter(x=>!x.disabled&&x.offsetParent!==null||x.classList.contains('vh'));if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&(document.activeElement===a||!box.contains(document.activeElement))){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}});
-function sheet(html){$('#sheet').innerHTML=`<button type="button" class="x" data-close aria-label="Fermer">×</button>`+html.replace('<h2>','<h2 id="dlgt">');$('#ov').hidden=false;modalOpen($('#sheet'))}
-function open(col,item,prefill){
+function sheet(html){$('#ov').classList.remove('drawer');$('#sheet').innerHTML=`<button type="button" class="x" data-close aria-label="Fermer">×</button>`+html.replace('<h2>','<h2 id="dlgt">');$('#ov').hidden=false;modalOpen($('#sheet'))}
+const SEG=[['tissus','Tissu'],['mercerie','Mercerie'],['patrons','Patron'],['projets','Projet'],['souhaits','Souhait']];
+function open(col,item,prefill,seg){
  FC=col;isNew=!item;formFiles=[];FS=JSON.parse(JSON.stringify(item||{id:uid(),...defaults(col),...(prefill||{})}));
  if(col==='projets'&&!Array.isArray(FS.besoins))FS.besoins=[];
- sheet(`<h2>${isNew?'Nouveau ':'Modifier le '}${TITLES[col]}</h2><form id="frm">${twoCols(F[col])}<div class="foot"><button class="btn pri" type="submit">Enregistrer</button>${isNew?'':'<button class="btn" type="button" id="delb">Supprimer</button>'}</div></form>`);
+ sheet(`<h2>${seg?'Ajouter à l’atelier':(isNew?'Nouveau ':'Modifier le ')+TITLES[col]}</h2>${seg?`<div class="seg" role="group" aria-label="Quoi ajouter">${SEG.map(([c,l])=>`<button type="button" data-seg="${c}" aria-pressed="${c===col}">${l}</button>`).join('')}</div>`:''}<form id="frm">${twoCols(F[col])}<div class="foot"><button class="btn pri" type="submit">Enregistrer</button>${isNew?'':'<button class="btn" type="button" id="delb">Supprimer</button>'}</div></form>`);
  if(col==='projets')$('#bes').innerHTML=besHTML();
 }
 function twoCols(fs){let h='',buf=[];const flush=()=>{if(buf.length)h+=`<div class="two">${buf.join('')}</div>`;buf=[]};fs.forEach(f=>{if(['num','sel','color','text'].includes(f[2])&&f[0]!=='nom'&&f[0]!=='lien')buf.push(field(f));else{flush();h+=field(f)}});flush();return h}
@@ -363,7 +499,7 @@ function closeSheet(){if($('#ov').hidden)return;$('#ov').hidden=true;if(FS&&form
 function readForm(){
  const fm=$('#frm');
  F[FC].forEach(([k,,t])=>{const e=fm.elements[k];if(!e||t==='image'||t==='pdf'||t==='besoins')return;
-  if(t==='check')FS[k]=e.checked;else if(t==='num')FS[k]=e.value.trim()===''?'':num(e.value);else if(t==='color')FS[k]=fm.elements[k+'_on'].checked?e.value:'';else FS[k]=e.value.trim()});
+  if(t==='etapes'){const old=stepsOf(FS);FS[k]=e.value.split('\n').map(x=>x.trim()).filter(Boolean).map(x=>({t:x,ok:old.some(o=>o.t===x&&o.ok)}))}else if(t==='check')FS[k]=e.checked;else if(t==='num')FS[k]=e.value.trim()===''?'':num(e.value);else if(t==='color')FS[k]=fm.elements[k+'_on'].checked?e.value:'';else FS[k]=e.value.trim()});
  if(FC==='projets')syncBes();
 }
 function shrink(file){return new Promise(res=>{const img=new Image(),u=URL.createObjectURL(file);img.onload=()=>{const s=Math.min(1,1400/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>res(b||file),'image/jpeg',.82)};img.onerror=()=>{URL.revokeObjectURL(u);res(file)};img.src=u})}
@@ -409,7 +545,7 @@ function toWishes(pid){
  missing(p).forEach(m=>{const nom=m.cat==='Patron'?(m.nom.startsWith('Patron')?m.nom:'Patron : '+m.nom):m.nom;
   if(S.souhaits.some(w=>!w.achete&&norm(w.nom)===norm(nom)&&w.projet===pid))return;
   put('souhaits',{id:uid(),nom,categorie:m.cat==='Tissu'?'Tissu':m.cat==='Mercerie'?'Mercerie':m.cat==='Patron'?'Patron':'Matériel',priorite:'Haute',notes:'Pour « '+(p.nom||'projet')+' »'+(m.qte?' — '+fmt(m.qte)+(m.cat==='Tissu'?' m':''):''),projet:pid,achete:false});n++});
- render();toast(n?`${n} élément${n>1?'s':''} ajouté${n>1?'s':''} aux souhaits`:'Déjà dans tes souhaits');
+ closeSheet();render();toast(n?`${n} élément${n>1?'s':''} ajouté${n>1?'s':''} aux souhaits`:'Déjà dans tes souhaits');
 }
 let finPhoto=null;
 function askDone(pid){
@@ -435,6 +571,168 @@ function buy(wid){
  const col={Tissu:'tissus',Mercerie:'mercerie',Patron:'patrons'}[w.categorie];
  if(col)open(col,null,{nom:String(w.nom||'').replace(/^Patron : /,''),notes:w.notes||'',...(col==='tissus'&&w.prix?{prix:w.prix}:{}),...(col==='patrons'?{possede:true}:{})});
  else toast('Marqué comme acheté');
+}
+
+/* ================= Panier ================= */
+const cartStep=u=>u==='m'?0.1:u==='cm'?5:1;
+const r2=n=>Math.round(n*100)/100;
+const cartQty=c=>num(c.qte)?fmt(c.qte)+' '+(c.unite||''):'';
+const CARTCOL={Tissu:'tissus',Mercerie:'mercerie',Patron:'patrons'};
+const cartBtn=(col,id,nom)=>`<button type="button" class="btn" data-cadd="${col}" data-id="${id}" aria-label="Ajouter ${esc(nom)} au panier">+ Panier</button>`;
+/* Un article déjà présent (même élément du stock, ou même nom) n’est jamais ajouté deux fois */
+const inCart=(ref,nom)=>S.panier.find(c=>(ref&&c.ref===ref)||((!ref||!c.ref)&&norm(c.nom)===norm(nom)));
+function cartAdd(o){
+ if(inCart(o.ref,o.nom)){toast('Déjà dans le panier');return false}
+ put('panier',{id:uid(),categorie:'Mercerie',qte:1,unite:'pièce',notes:'',pris:false,projets:[],...o});return true;
+}
+function addStock(col,id){
+ const it=find(col,id);if(!it)return;
+ const u=col==='tissus'?'m':it.unite||'pièce';
+ if(cartAdd({nom:label(col,it),ref:it.id,categorie:col==='tissus'?'Tissu':'Mercerie',qte:u==='cm'?50:1,unite:u})){render();toast('Ajouté au panier')}
+}
+function addWish(wid){
+ const w=find('souhaits',wid);if(!w)return;
+ if(cartAdd({nom:w.nom,categorie:w.categorie||'Autre',unite:w.categorie==='Tissu'?'m':'pièce',notes:w.notes||'',wish:wid,projets:w.projet?[w.projet]:[]})){render();toast('Ajouté au panier')}
+}
+function askMissing(pid){
+ const p=find('projets',pid);
+ sheet(`<h2>Ajouter les manquants de « ${esc(p.nom)} »</h2><ul class="meta">${missing(p).map(m=>`<li>${esc(m.txt)}</li>`).join('')}</ul>
+ <div class="row"><button type="button" class="btn pri" data-cproj="${pid}">À mon panier</button><button type="button" class="btn" data-wish="${pid}">À mes souhaits</button></div>`);
+}
+/* Plusieurs projets, un même article : une seule ligne, avec la somme de leurs quantités */
+function toCart(pid,only){
+ const p=find('projets',pid),note='Pour « '+(p.nom||'projet')+' »',lines=new Map();let n=0,maj=0;
+ missing(p).forEach(m=>{
+  const nom=m.cat==='Patron'?(m.nom.startsWith('Patron')?m.nom:'Patron : '+m.nom):m.nom,key=m.ref||norm(nom),l=lines.get(key);
+  if(l)l.qte=r2(num(l.qte)+num(m.qte));else lines.set(key,{...m,nom});
+ });
+ lines.forEach((m,key)=>{
+  if(only&&key!==only)return;
+  const unite=m.unite||(m.cat==='Tissu'?'m':'pièce'),col=CARTCOL[m.cat],it=m.ref&&col&&col!=='patrons'?find(col,m.ref):null;
+  const c=inCart(m.ref,m.nom),deja=c&&c.projets||[];
+  if(deja.includes(pid))return;
+  /* Article du stock : besoins additionnés des projets listés, moins ce qu'il reste */
+  const short=ids=>{if(!ids.length)return 0;const need=ids.reduce((a,id)=>a+besoinsOf(find('projets',id)||{}).filter(b=>b.k!=='autre'&&b.ref===m.ref).reduce((t,b)=>t+num(b.qte),0),0);return Math.max(0,r2(need-num(col==='tissus'?it.metrage:it.quantite)))};
+  if(!c){cartAdd({nom:m.nom,categorie:m.cat,ref:m.ref||'',projets:[pid],unite,qte:it?short([pid]):num(m.qte)||(unite==='m'?'':1),notes:note});n++;return}
+  const avant=num(c.qte),conv=v=>unite==='cm'&&c.unite==='m'?v/100:unite==='m'&&c.unite==='cm'?v*100:v;
+  if(m.cat!=='Patron'){
+   if(it){const total=conv(short([...deja,pid]));c.qte=r2(deja.length?avant+total-conv(short(deja)):Math.max(avant,total))}
+   else{const q=conv(num(m.qte)||(unite==='m'?0:1));if(q)c.qte=r2(avant+q)}
+  }
+  if(num(c.qte)>avant){c.pris=false;maj++}
+  c.projets=[...deja,pid];c.notes=[c.notes,note].filter(Boolean).join(' · ');put('panier',c);
+ });
+ closeSheet();render();
+ toast([n?`${n} article${n>1?'s':''} ajouté${n>1?'s':''}`:'',maj?`${maj} quantité${maj>1?'s':''} augmentée${maj>1?'s':''}`:''].filter(Boolean).join(', ')||'Déjà dans le panier');
+}
+/* Élément du stock correspondant à un article : par son lien, sinon par son nom */
+function stockOf(c){
+ const col=CARTCOL[c.categorie];if(!col)return null;
+ return (c.ref&&find(col,c.ref))||S[col].find(x=>[x.nom,col==='patrons'?'Patron : '+x.nom:label(col,x)].some(v=>v&&norm(v)===norm(c.nom)))||null;
+}
+function stockText(c){
+ const col=CARTCOL[c.categorie],it=stockOf(c);
+ if(col==='patrons')return it&&it.possede?'Déjà dans tes patrons':'';
+ if(!col)return '';
+ return it?'En stock : '+fmt(col==='tissus'?it.metrage:it.quantite)+' '+(col==='tissus'?'m':it.unite||''):'Pas en stock';
+}
+function cartLine(c){
+ return `<li class="${c.pris?'done':''}"><label class="ck"><input type="checkbox" data-cpick="${c.id}" ${c.pris?'checked':''}><span><b>${esc(c.nom)}</b><br><span class="meta">${[stockText(c),c.notes].filter(Boolean).map(esc).join(' · ')}</span></span></label>
+  <div class="row"><div class="qty"><button type="button" data-cinc="${c.id}" data-d="-1" aria-label="Diminuer la quantité de ${esc(c.nom)}">−</button><b>${esc(cartQty(c)||'—')}</b><button type="button" data-cinc="${c.id}" data-d="1" aria-label="Augmenter la quantité de ${esc(c.nom)}">+</button></div>
+  <button type="button" class="btn" data-crm="${c.id}" aria-label="Retirer ${esc(c.nom)} du panier">Retirer</button></div></li>`;
+}
+const cartSorted=L=>[...L].sort(byName);
+function cartHTML(){
+ if(!S.panier.length)return '<p class="pad meta">Ton panier est vide. Tape un article ci-dessus, ou touche « + Panier » sur un tissu, une fourniture ou un souhait.</p>';
+ const todo=S.panier.filter(c=>!c.pris),done=S.panier.filter(c=>c.pris);
+ const groups=WCATS.map(cat=>[cat,todo.filter(c=>(WCATS.includes(c.categorie)?c.categorie:'Autre')===cat)]).filter(g=>g[1].length);
+ return groups.map(([cat,L])=>`<div class="band"><h3>${cat}</h3></div><ul class="cl">${cartSorted(L).map(cartLine).join('')}</ul>`).join('')+
+  (done.length?`<div class="band ok"><h3>Déjà pris</h3></div><ul class="cl">${cartSorted(done).map(cartLine).join('')}</ul><div class="pad"><button type="button" class="btn pri" id="cstock">Ranger les achats</button></div>`:'')+
+  (todo.length?'<div class="pad"><button type="button" class="btn" id="cshare">Partager mon panier</button></div>':'');
+}
+function cartSheet(){closeSheet();if(tab!=='panier'||query)go('panier');else render()}
+function cartFiche(){
+ sheet(`<h2>Nouvel article</h2><form id="cartf"><label class="f"><span>Article</span><input name="nom" autocomplete="off"></label>
+ <div class="two"><label class="f"><span>Type</span><select name="categorie">${WCATS.map(c=>`<option ${c==='Mercerie'?'selected':''}>${c}</option>`).join('')}</select></label>
+ <label class="f"><span>Quantité</span><input name="qte" inputmode="decimal" value="1"></label>
+ <label class="f"><span>Unité</span><select name="unite">${UNITS.map(u=>`<option>${u}</option>`).join('')}</select></label></div>
+ <label class="f"><span>Notes</span><textarea name="notes"></textarea></label>
+ <div class="foot"><button class="btn pri" type="submit">Ajouter au panier</button><button type="button" class="btn" id="cback">Retour au panier</button></div></form>`);
+}
+/* Redessine la liste sans remonter en haut ni perdre le bouton actif */
+function cartRefresh(){
+ nav();const n=toTake(),pill=$('#cartcount');if(pill)pill.textContent=n+' article'+(n>1?'s':'');
+ const box=$('#cart');if(!box)return;
+ const a=document.activeElement,k=a&&box.contains(a)?['cpick','cinc','crm'].find(x=>a.dataset[x]):null,v=k&&a.dataset[k],d=k&&a.dataset.d;
+ box.innerHTML=cartHTML();
+ if(k){const b=[...box.querySelectorAll(`[data-${k}]`)].find(x=>x.dataset[k]===v&&x.dataset.d===d);b?b.focus({preventScroll:true}):$('#main').focus({preventScroll:true})}
+}
+function cartInc(id,sens){const c=find('panier',id);if(!c)return;c.qte=Math.max(0,r2(num(c.qte)+sens*cartStep(c.unite)));put('panier',c);cartRefresh()}
+function cartSubmit(fm){
+ const e=fm.elements,nom=e.nom.value.trim();if(!nom){toast('Donne-lui un nom');e.nom.focus();return}
+ const full=fm.id==='cartf';
+ if(!cartAdd(full?{nom,categorie:e.categorie.value,qte:e.qte.value.trim()===''?'':num(e.qte.value),unite:e.unite.value,notes:e.notes.value.trim()}:{nom}))return;
+ if(full)return cartSheet();
+ e.nom.value='';e.nom.focus();cartRefresh();
+}
+function cartDrop(id){S.panier=S.panier.filter(x=>x.id!==id);tx('panier','readwrite',s=>s.delete(id)).catch(()=>{});dirty()}
+
+/* ---------- Ranger les achats : aperçu, puis mise à jour ---------- */
+function cartPlan(){
+ return S.panier.filter(c=>c.pris).map(c=>{
+  const col=CARTCOL[c.categorie],it=stockOf(c),x={c,col,it,q:num(c.qte)};
+  x.wishes=S.souhaits.filter(w=>!w.achete&&(w.id===c.wish||norm(w.nom)===norm(c.nom)));
+  if(col==='patrons')x.txt=it?`${it.nom} : marqué « Je l’ai déjà »`:`Nouveau patron : ${c.nom}`;
+  else if(!col)x.txt=`${c.nom} : retiré du panier (rien à ajouter au stock)`;
+  else if(it){
+   const u=col==='tissus'?'m':it.unite||'',k=col==='tissus'?'metrage':'quantite';
+   if(c.unite==='cm'&&u==='m')x.q=r2(x.q/100);if(c.unite==='m'&&u==='cm')x.q*=100;
+   x.after=r2(num(it[k])+x.q);x.txt=`${label(col,it)} : ${fmt(it[k])} ${u} → ${fmt(x.after)} ${u}`;
+  }else{
+   if(col==='tissus'&&c.unite==='cm')x.q=r2(x.q/100);
+   if(col==='mercerie')x.q=x.q||1;
+   x.txt=`Nouveau dans ${col==='tissus'?'tes tissus':'ta mercerie'} : ${c.nom}${x.q?' ('+fmt(x.q)+' '+(col==='tissus'?'m':c.unite)+')':''}`;
+  }
+  return x;
+ });
+}
+function cartPreview(){
+ const P=cartPlan();if(!P.length)return;
+ const wishes=[...new Set(P.flatMap(x=>x.wishes))];
+ sheet(`<h2>Ranger les achats</h2><p>Voici ce qui va changer :</p><ul>${P.map(x=>`<li>${esc(x.txt)}</li>`).join('')}${wishes.map(w=>`<li>Souhait « ${esc(w.nom)} » marqué comme acheté</li>`).join('')}</ul>
+ <p class="small">Les articles rangés sont retirés du panier.</p><div class="foot"><button type="button" class="btn pri" id="cok">Ranger</button><button type="button" class="btn" id="cback">Retour au panier</button></div>`);
+}
+/* Rattache l’achat aux projets qui l’attendaient, pour qu’ils puissent passer « Prêt à coudre » */
+function cartLink(c,col,id){
+ (c.projets||[]).forEach(pid=>{
+  const p=find('projets',pid);if(!p)return;let changed=false;
+  if(col==='patrons'){if(!p.patronId||!find('patrons',p.patronId)){p.patronId=id;changed=true}}
+  else besoinsOf(p).forEach(b=>{
+   if(norm(b.desc||'Élément')!==norm(c.nom))return;
+   const bc=b.k==='tissu'?'tissus':'mercerie';
+   if(b.k==='autre'){if(!b.ok){b.ok=true;changed=true}}
+   else if(bc===col&&(!b.ref||!find(bc,b.ref))){b.ref=id;changed=true}
+  });
+  if(changed)put('projets',p);
+ });
+}
+function cartStore(){
+ const P=cartPlan();
+ P.forEach(({c,col,it,q,after,wishes})=>{
+  let id=it&&it.id;
+  if(col==='patrons'){if(it){it.possede=true;put(col,it)}else{id=uid();put(col,{id,nom:c.nom.replace(/^Patron : /,''),type:'Patron',possede:true,notes:c.notes||''})}}
+  else if(it){it[col==='tissus'?'metrage':'quantite']=after;put(col,it)}
+  else if(col){id=uid();put(col,col==='tissus'?{id,nom:c.nom,metrage:q||'',notes:c.notes||''}:{id,nom:c.nom,categorie:'Autre',quantite:q,unite:c.unite,notes:c.notes||''})}
+  cartLink(c,col,id);
+  wishes.forEach(w=>{w.achete=true;put('souhaits',w)});
+  cartDrop(c.id);
+ });
+ render();cartSheet();toast('Achats rangés');
+}
+async function cartShare(){
+ const txt='Mon panier mercerie\n'+WCATS.flatMap(cat=>cartSorted(S.panier.filter(c=>!c.pris&&c.categorie===cat))).map(c=>'- '+c.nom+(cartQty(c)?' : '+cartQty(c):'')).join('\n');
+ try{if(navigator.share){await navigator.share({text:txt});return}}catch(e){if(e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt);toast('Panier copié')}catch(e){toast('Impossible de partager le panier ici')}
 }
 
 /* ================= Sauvegarde fichier ================= */
@@ -535,11 +833,22 @@ function settings(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.tab)return go(d.tab);
+ if(d.themeSet){try{localStorage.setItem('mercerie-theme',d.themeSet)}catch(err){}setTheme(d.themeSet);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
  if(d.f){filt[tab]=d.f;render();return}
+ if(d.go){const[t2,f2]=d.go.split(':');closeSheet();return go(t2,f2)}
+ if(d.new)return open(d.new,null);
+ if(d.seg){readForm();const nom=FS.nom;return open(d.seg,null,nom?{nom}:{},true)}
+ if(d.start){const p=find('projets',d.start);p.statut='En cours';put('projets',p);render();toast('Projet lancé');return}
  if(d.inc)return inc(d.inc,d.id,num(d.d));
  if(d.edit)return open(d.edit,find(d.edit,d.id));
  if(d.newproj){const p=find('patrons',d.newproj);return open('projets',null,{patronId:p.id,nom:p.nom})}
  if(d.wish)return toWishes(d.wish);
+ if(d.missing)return askMissing(d.missing);
+ if(d.cproj)return toCart(d.cproj,d.key);
+ if(d.cadd)return addStock(d.cadd,d.id);
+ if(d.cwish)return addWish(d.cwish);
+ if(d.cinc)return cartInc(d.cinc,num(d.d));
+ if(d.crm){cartDrop(d.crm);cartRefresh();return}
  if(d.done)return askDone(d.done);
  if(d.fin)return finish(d.fin,!!d.ded);
  if(d.finphoto){const p=find('projets',d.finphoto);if(finPhoto){p.photoFin=finPhoto;finPhoto=null;put('projets',p)}closeSheet();render();return}
@@ -550,8 +859,14 @@ document.addEventListener('click',e=>{
  if(d.rmb!=null){syncBes();FS.besoins.splice(+d.rmb,1);$('#bes').innerHTML=besHTML();return}
  switch(t.id){
   case 'addb':syncBes();FS.besoins.push({k:'tissu',ref:'',desc:'',qte:'',ok:false});$('#bes').innerHTML=besHTML();return;
-  case 'fab':return open(tab,null);
+  case 'fab':return tab==='panier'?cartFiche():open({patrons:'patrons',projets:'projets',souhaits:'souhaits'}[tab]||'tissus',null,null,true);
+  case 'menub':return menu();
   case 'setb':return settings();
+  case 'cstock':return cartPreview();
+  case 'cok':return cartStore();
+  case 'cnew':return cartFiche();
+  case 'cback':return cartSheet();
+  case 'cshare':return cartShare();
   case 'exp1':return exportFile(true);
   case 'exp0':return exportFile(false);
   case 'impb':{let d2;try{d2=JSON.parse($('#impt').value)}catch(err){return toast('Ce texte n’est pas une sauvegarde valide')}
@@ -569,9 +884,9 @@ document.addEventListener('click',e=>{
 });
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pv').hidden)closePdf();else if(!$('#ov').hidden)closeSheet()}});
-document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='frm')return;readForm();if(!String(FS.nom||'').trim()&&FC!=='mercerie'){toast('Donne-lui un nom');const n=$('#frm [name=nom]');n&&(n.setAttribute('aria-invalid','true'),n.focus());return}const c=FC;put(c,FS);formFiles=[];FS=null;closeSheet();gcFiles();if(c!==tab)go(c);else render();toast('Enregistré')});
-document.addEventListener('change',e=>{const t=e.target;if(t.dataset.up)return upload(t);if(t.id==='finf')return finFile(t);if(t.id==='impf'&&t.files[0]){importFile(t.files[0]);return}if(t.closest('#bes')&&t.tagName==='SELECT'){syncBes();const r=FS.besoins[+t.closest('.bes').dataset.i];if(t.dataset.b==='k'){r.ref='';r.desc=''}if(t.dataset.b==='ref'&&!t.value)r.desc='';$('#bes').innerHTML=besHTML()}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){qs[tab]=e.target.value;$('#list').innerHTML=LIST[tab]()}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='cartf'||e.target.id==='cartq')return cartSubmit(e.target);if(e.target.id!=='frm')return;readForm();if(!String(FS.nom||'').trim()&&FC!=='mercerie'){toast('Donne-lui un nom');const n=$('#frm [name=nom]');n&&(n.setAttribute('aria-invalid','true'),n.focus());return}const c=FC;const wasNew=isNew;put(c,FS);formFiles=[];FS=null;closeSheet();gcFiles();if(wasNew&&tab!=='accueil')go(TABOF[c]);else render();toast('Enregistré')});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset.step){const p=find('projets',t.dataset.step);p.etapes=stepsOf(p).map((x,i)=>i===+t.dataset.i?{...x,ok:t.checked}:x);put('projets',p);render();return}if(t.dataset.cpick){const c=find('panier',t.dataset.cpick);if(c){c.pris=t.checked;put('panier',c);cartRefresh()}return}if(t.dataset.up)return upload(t);if(t.id==='finf')return finFile(t);if(t.id==='impf'&&t.files[0]){importFile(t.files[0]);return}if(t.closest('#bes')&&t.tagName==='SELECT'){syncBes();const r=FS.besoins[+t.closest('.bes').dataset.i];if(t.dataset.b==='k'){r.ref='';r.desc=''}if(t.dataset.b==='ref'&&!t.value)r.desc='';$('#bes').innerHTML=besHTML()}});
+document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value.trim();$('#bar').innerHTML=headHTML();drawList()}});
 addEventListener('hashchange',()=>{if(backing)return;const h=location.hash.slice(1);if(ORDER.includes(h)&&h!==tab)go(h)});
 addEventListener('online',note);
 
