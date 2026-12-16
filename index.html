@@ -17,12 +17,12 @@ setTheme(savedTheme());
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Mercerie">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-v2-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon-v2.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fdfbfd,#17121f);--ink:light-dark(#3b2a4a,#f1eafb);--mute:light-dark(#776888,#b7abca);--line:light-dark(#efe9fb,#2e2540);--surf:light-dark(#fff,#3a2e54);--vio:light-dark(#8766ea,#a68bf5);--vio2:light-dark(#6b4bd0,#c6b3ff);--viobg:light-dark(#f5f2fe,#231c33);--viobg2:light-dark(#ede8fd,#342950);--pink:light-dark(#b8427c,#f6a0cb);--pinkbtn:#c9548f;--pinkbg:light-dark(#faedf5,#3d2034);--pinkline:light-dark(#f3dbe9,#5c3450);--head:light-dark(#fbf3f9,#231727);--green:light-dark(#73cf9e,#6cc897);--greentx:light-dark(#2d6249,#92e4ba);--greenbg:light-dark(#e8f8ee,#17352a);--okrow:light-dark(#f3fbf6,#152720);--stripe:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));--grad:linear-gradient(135deg,light-dark(#d0649f,#b8528a),light-dark(#8766ea,#7152d0));--r:14px;--sb:env(safe-area-inset-bottom,0px);--serif:Fraunces,Georgia,serif}
+:root{color-scheme:light dark;--bg:light-dark(#fdfbfd,#17121f);--ink:light-dark(#3b2a4a,#f1eafb);--mute:light-dark(#776888,#b7abca);--line:light-dark(#efe9fb,#2e2540);--surf:light-dark(#fff,#3a2e54);--vio:light-dark(#8766ea,#a68bf5);--vio2:light-dark(#6b4bd0,#c6b3ff);--viobg:light-dark(#f5f2fe,#231c33);--viobg2:light-dark(#ede8fd,#342950);--pink:light-dark(#b8427c,#f6a0cb);--pinkbtn:#c9548f;--pinkbg:light-dark(#faedf5,#3d2034);--pinkline:light-dark(#f3dbe9,#5c3450);--head:light-dark(#fbf3f9,#231727);--green:light-dark(#73cf9e,#6cc897);--greentx:light-dark(#2d6249,#92e4ba);--greenbg:light-dark(#e8f8ee,#17352a);--okrow:light-dark(#f3fbf6,#152720);--stripe:light-dark(rgba(255,255,255,.6),rgba(255,255,255,.08));--grad:linear-gradient(135deg,light-dark(#d0649f,#b8528a),light-dark(#8766ea,#7152d0));--r:14px;--sb:calc(env(safe-area-inset-bottom,0px) + var(--badge,0px));--serif:Fraunces,Georgia,serif}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
@@ -128,7 +128,7 @@ nav button{border:0;background:none;border-radius:var(--r);padding:4px 2px;font-
 nav svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav button[aria-current=page]{background:var(--pinkbg);color:var(--pink);font-weight:700}
 nav .badge{position:absolute;top:2px;left:50%;margin-left:5px;min-width:20px;padding:0 5px;border-radius:9px;background:var(--pinkbtn);color:#fff;font-size:11px;font-weight:700;line-height:19px}
-#fab{position:fixed;right:18px;bottom:calc(88px + var(--sb));z-index:6;width:60px;height:60px;border-radius:18px;border:0;background:var(--grad);color:#fff;font-size:34px;line-height:1;box-shadow:0 8px 20px rgba(135,102,234,.35)}
+#fab{position:fixed;right:18px;bottom:calc(88px + var(--sb));z-index:6;width:48px;height:48px;border-radius:15px;border:0;background:var(--grad);color:#fff;font-size:28px;line-height:1;box-shadow:0 8px 20px rgba(135,102,234,.35)}
 #ov{position:fixed;inset:0;background:light-dark(rgba(59,42,74,.35),rgba(5,3,10,.65));z-index:10;display:grid;align-items:end;justify-items:center}
 #ov[hidden],#pv[hidden]{display:none}
 .sheet{background:var(--bg);width:min(640px,100%);max-height:92vh;overflow:auto;border-radius:26px 26px 0 0;padding:20px 20px calc(24px + var(--sb))}
@@ -220,6 +220,10 @@ const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''
 const byName=(a,b)=>String(a.nom||'').localeCompare(String(b.nom||''),'fr');
 const hm=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'});
 let tt;function toast(m){$('#toast').textContent=m;clearTimeout(tt);tt=setTimeout(()=>$('#toast').textContent='',3500)}
+
+/* Netlify (offre gratuite) pose un badge en bas à droite : on remonte le menu au-dessus */
+const badgeSpace=()=>document.documentElement.style.setProperty('--badge',document.getElementById('nl-badge-frame')?'60px':'0px');
+new MutationObserver(badgeSpace).observe(document.body,{childList:true});badgeSpace();
 
 /* ================= Stockage dans le téléphone (IndexedDB) ================= */
 let idb;const FILES={},URLS={};let META={k:'drive',files:{}};

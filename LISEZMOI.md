@@ -6,7 +6,7 @@ Les données vivent dans le téléphone (IndexedDB), l'appli marche hors connexi
 ## 1. Mettre l'appli en ligne (gratuit, GitHub Pages)
 
 1. Crée un dépôt GitHub, par exemple `ma-mercerie`. Il peut être public : il ne contient que le code, jamais tes données.
-2. Mets-y les 7 fichiers de ce dossier à la racine : `index.html`, `sw.js`, `manifest.webmanifest`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` et ce `LISEZMOI.md`.
+2. Mets-y les 7 fichiers de ce dossier à la racine : `index.html`, `sw.js`, `manifest.webmanifest`, `icon-v2-192.png`, `icon-v2-512.png`, `apple-touch-icon-v2.png` et ce `LISEZMOI.md`.
 3. Va dans **Settings → Pages**, puis choisis *Source : Deploy from a branch*, branche `main`, dossier `/ (root)`.
 4. Au bout d'une minute environ, l'appli est en ligne sur `https://TON-PSEUDO.github.io/ma-mercerie/`.
 
@@ -56,7 +56,7 @@ Elle n'a accès qu'aux fichiers qu'elle a créés elle-même (autorisation `driv
 ## 5. Mettre à jour l'appli
 
 1. Remplace les fichiers modifiés sur GitHub.
-2. Dans `sw.js`, augmente le numéro de la ligne `const VERSION = 'mercerie-v7'` (par exemple `v8`).
+2. Dans `sw.js`, augmente le numéro de la ligne `const VERSION = 'mercerie-v8'` (par exemple `v9`).
 3. Sur le téléphone, la mise à jour se fait toute seule : l'appli la télécharge en arrière-plan quand tu l'ouvres, puis l'applique au lancement suivant.
    - Sur iPhone, il faut fermer complètement l'appli (balayer vers le haut dans le sélecteur d'apps) avant de la relancer.
    - GitHub Pages peut mettre jusqu'à 10 minutes à publier la nouvelle version.
