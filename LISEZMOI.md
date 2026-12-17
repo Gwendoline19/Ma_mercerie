@@ -56,7 +56,7 @@ Elle n'a accès qu'aux fichiers qu'elle a créés elle-même (autorisation `driv
 ## 5. Mettre à jour l'appli
 
 1. Remplace les fichiers modifiés sur GitHub.
-2. Dans `sw.js`, augmente le numéro de la ligne `const VERSION = 'mercerie-v9'` (par exemple `v10`).
+2. Dans `sw.js`, augmente le numéro de la ligne `const VERSION = 'mercerie-v10'` (par exemple `v11`).
 3. Sur le téléphone, la mise à jour se fait toute seule : l'appli la télécharge en arrière-plan quand tu l'ouvres, puis l'applique au lancement suivant.
    - Sur iPhone, il faut fermer complètement l'appli (balayer vers le haut dans le sélecteur d'apps) avant de la relancer.
    - GitHub Pages peut mettre jusqu'à 10 minutes à publier la nouvelle version.
