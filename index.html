@@ -165,6 +165,7 @@ nav .badge{position:absolute;top:2px;left:50%;margin-left:5px;min-width:20px;pad
 .ck input{width:22px;height:22px;flex:none;accent-color:var(--vio)}
 .f input[type=color]{width:64px;height:44px;border:1px solid var(--viobg2);border-radius:12px;padding:2px;background:transparent}
 .up{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mute)}
+.costt{font-size:18px;margin:14px 0 4px;text-align:right}.costc{margin-top:8px;font-size:14px}.costc ul{margin:4px 0 0;padding-left:18px;color:var(--mute)}
 .up img{width:64px;height:64px;object-fit:cover;border-radius:12px}
 .bes{border:1px solid var(--viobg2);border-radius:var(--r);padding:10px;margin-bottom:8px;display:grid;gap:8px;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .bes .w{grid-column:1/-1}
@@ -236,7 +237,7 @@ function put(col,o){o.maj=Date.now();const i=S[col].findIndex(x=>x.id===o.id);if
 function remove(col,id){S[col]=S[col].filter(x=>x.id!==id);tx(col,'readwrite',s=>s.delete(id)).catch(()=>{});dirty();gcFiles();render()}
 async function addFile(blob,name){const id=uid();const rec={id,blob,name:name||'fichier',type:blob.type||'application/octet-stream'};await tx('files','readwrite',s=>s.put(rec));FILES[id]=rec;URLS[id]=URL.createObjectURL(blob);return id}
 const furl=id=>URLS[id]||'';
-function refs(){const r=new Set();COLS.forEach(c=>S[c].forEach(o=>{if(o.photo)r.add(o.photo);if(o.pdf)r.add(o.pdf);if(o.photoFin)r.add(o.photoFin)}));return r}
+function refs(){const r=new Set();COLS.forEach(c=>S[c].forEach(o=>{if(o.photo)r.add(o.photo);if(o.pdf)r.add(o.pdf);if(o.pdf2)r.add(o.pdf2);if(o.pdf3)r.add(o.pdf3);if(o.photoFin)r.add(o.photoFin)}));return r}
 function gcFiles(keep){const r=refs();if(keep)keep.forEach(k=>r.add(k));Object.keys(FILES).forEach(id=>{if(!r.has(id)){tx('files','readwrite',s=>s.delete(id)).catch(()=>{});URL.revokeObjectURL(URLS[id]);delete FILES[id];delete URLS[id]}})}
 
 /* ================= Logique projets ================= */
@@ -282,7 +283,7 @@ function chipsFor(){
  const P=S.projets,act=active();
  if(tab==='projets')return[['Actifs',act.length],['Prêts à coudre',act.filter(p=>!missing(p).length).length],['Il manque',act.filter(p=>missing(p).length).length],['En cours',P.filter(p=>p.statut==='En cours').length],['Terminés',P.filter(p=>p.statut==='Terminé').length]];
  if(tab==='stocks')return['Tout','Tissus','Boutons','Fils & zips','Autres','Réservés','Épuisés'].map(f=>[f,stockFilter(f).reduce((a,l)=>a+l.length,0)]);
- if(tab==='patrons')return[['Tous',S.patrons.length],['Patrons',S.patrons.filter(p=>p.type!=='Tuto').length],['Tutos',S.patrons.filter(p=>p.type==='Tuto').length],['Avec PDF',S.patrons.filter(p=>p.pdf).length],['À acheter',S.patrons.filter(p=>!p.possede).length]];
+ if(tab==='patrons')return[['Tous',S.patrons.length],['Patrons',S.patrons.filter(p=>p.type!=='Tuto').length],['Tutos',S.patrons.filter(p=>p.type==='Tuto').length],['Avec PDF',S.patrons.filter(p=>pdfsOf(p).length).length],['À acheter',S.patrons.filter(p=>!p.possede).length]];
  if(tab==='souhaits')return[['À acheter',S.souhaits.filter(w=>!w.achete).length],...WCATS.map(c=>[c,S.souhaits.filter(w=>!w.achete&&w.categorie===c).length]).filter(x=>x[1]),['Achetés',S.souhaits.filter(w=>w.achete).length]];
  return[];
 }
@@ -305,6 +306,8 @@ const sum=t=>{const e=$('#sum');if(e)e.textContent=t};
 function match(o){const q=norm(query);if(!q)return true;const txt=norm(Object.values(o).filter(v=>typeof v==='string'||typeof v==='number').join(' ')+' '+(o.patronId?(find('patrons',o.patronId)||{}).nom:''));return q.split(/\s+/).every(w=>txt.includes(w))}
 function thumb(o,fb){return o.photo&&furl(o.photo)?`<img class="th" src="${furl(o.photo)}" alt="" loading="lazy">`:`<div class="th" style="${o.hex?'background-color:'+esc(o.hex):''}">${o.hex?'':esc(fb||(o.nom||'?').slice(0,1).toUpperCase())}</div>`}
 function emptyMsg(t,s){return `<div class="empty"><b>${t}</b>${s}</div>`}
+const pdfsOf=p=>p?[['pdf','pdfn'],['pdf2','pdfn2'],['pdf3','pdfn3']].map(([a,b],i)=>({id:p[a],lbl:(p[b]||'').trim()||'PDF '+(i+1)})).filter(x=>x.id&&FILES[x.id]):[];
+const pdfBtns=(p,pri,pre)=>{const L=pdfsOf(p);return L.map((x,i)=>pdfBtn(x.id,L.length>1?esc(x.lbl):(pre||'Ouvrir le PDF'),pri&&i===0)).join('')};
 const pdfBtn=(id,lbl,pri)=>id&&FILES[id]?`<button type="button" class="btn ${pri?'pri':''}" data-pdf="${esc(id)}">${lbl}</button>`:'';
 const editBtn=(col,id)=>`<button type="button" class="btn" data-edit="${col}" data-id="${id}">Modifier</button>`;
 
@@ -323,14 +326,14 @@ function projetRow(p){
  const fin=done&&p.photoFin&&furl(p.photoFin),sm=!fin&&p.photo&&furl(p.photo);
  return `<article class="card ${sm?'':'np'}">${sm?thumb(p):''}<div>
   <h3>${esc(p.nom||'Sans nom')}</h3>
-  <span class="pill">${esc(p.statut||'Idée')}</span>${pa&&pa.marque?`<span class="pill">${esc(pa.marque)}</span>`:''}${done?(p.fini?`<span class="pill ok">fini le ${esc(p.fini)}</span>`:''):m.length?`<span class="pill pk">${m.length} manque${m.length>1?'s':''}</span>`:'<span class="pill ok">Prêt à coudre</span>'}</div>
+  <span class="pill">${esc(p.statut||'Idée')}</span>${pa&&pa.marque?`<span class="pill">${esc(pa.marque)}</span>`:''}${done?((p.fini?`<span class="pill ok">fini le ${esc(p.fini)}</span>`:'')+(p.cout?`<span class="pill">Revient à ${fmt(p.cout)} €</span>`:'')):m.length?`<span class="pill pk">${m.length} manque${m.length>1?'s':''}</span>`:'<span class="pill ok">Prêt à coudre</span>'}</div>
   ${done?'<span></span>':`<span class="pct">${stepPct(p)} %</span>`}
   <div class="full">${fin?`<img class="big" src="${fin}" alt="Réalisation : ${esc(p.nom)}" loading="lazy">`:''}
   <div class="meta">${pa?'Patron : '+esc(pa.nom):p.sansPatron?'Sans patron':'Pas de patron'}${bs?'<br>Matériel : '+bs:''}</div>
-  ${done?'':stepsHTML(p)}
+  ${done&&p.cout?`<div class="costc"><b>Coût de revient : ${fmt(p.cout)} €</b><ul>${(p.coutDetail||[]).map(l=>`<li>${esc(l.txt)}${l.qte?' ('+fmt(l.qte)+(l.unite?' '+esc(l.unite):'')+')':''} : ${fmt(l.cout)} €</li>`).join('')}</ul></div>`:''}${done?'':stepsHTML(p)}
   ${done?'':m.length?`<div class="miss"><b>Il manque :</b><ul>${m.map(x=>`<li>${esc(x.txt)}</li>`).join('')}</ul></div>`:'<div class="good">Tout le matériel est là ✓</div>'}</div>
   <div class="row">${editBtn('projets',p.id)}
-  ${pa?pdfBtn(pa.pdf,'PDF du patron'):''}
+  ${pa?pdfBtns(pa,0,'PDF du patron'):''}
   ${!done&&m.length?`<button type="button" class="btn pk" data-missing="${p.id}">Ajouter les manquants…</button>`:''}
   ${done?(fin?'':`<button type="button" class="btn pri" data-done="${p.id}">Ajouter la photo finale</button>`):`<button type="button" class="btn go" data-done="${p.id}">Terminé</button>`}</div></article>`;
 }
@@ -371,7 +374,7 @@ function listStocks(){
 function readiness(p){const total=besoinsOf(p).length+(p.sansPatron?0:1);return total?Math.max(0,Math.round((total-missing(p).length)/total*100)):100}
 function listPatrons(){
  const f=query?'Tous':filt.patrons;
- const L=S.patrons.filter(match).filter(p=>f==='Patrons'?p.type!=='Tuto':f==='Tutos'?p.type==='Tuto':f==='Avec PDF'?p.pdf:f==='À acheter'?!p.possede:true).sort(byName);
+ const L=S.patrons.filter(match).filter(p=>f==='Patrons'?p.type!=='Tuto':f==='Tutos'?p.type==='Tuto':f==='Avec PDF'?pdfsOf(p).length:f==='À acheter'?!p.possede:true).sort(byName);
  if(!L.length)return emptyMsg(S.patrons.length?'Aucun patron ici':'Aucun patron pour l’instant','Ajoute tes patrons et tutos, avec leur PDF pour les ouvrir d’ici, même hors connexion.');
  return L.map(p=>{const pr=S.projets.filter(x=>x.patronId===p.id),act=pr.filter(x=>x.statut!=='Terminé'),pc=act.length?Math.max(...act.map(readiness)):null,ph=p.photo&&furl(p.photo);
   return `<article class="card ${ph?'':'np'}">${ph?thumb(p):''}<div><h3>${esc(p.nom||'Sans nom')}</h3>
@@ -379,7 +382,7 @@ function listPatrons(){
   <div class="meta">${[p.marque,p.categorie,p.tailles?'tailles '+p.tailles:'',p.metrage?'métrage '+p.metrage:''].filter(Boolean).map(esc).join(' • ')}</div>
   ${pr.length?`<div class="meta">Projets : <b>${pr.map(x=>esc(x.nom)).join(', ')}</b></div>`:''}</div>
   ${!p.possede?'<span class="pill pk">À acheter</span>':pc===null?'<span></span>':`<span class="pill ${pc===100?'ok':'pk'}">${pc} % prêt</span>`}
-  <div class="row">${pdfBtn(p.pdf,'Ouvrir le PDF',1)}
+  <div class="row">${pdfBtns(p,1)}
   <button type="button" class="btn" data-newproj="${p.id}">Nouveau projet</button>${editBtn('patrons',p.id)}</div></article>`}).join('');
 }
 function listSouhaits(){
@@ -447,8 +450,8 @@ function menu(){
 /* ================= Formulaires ================= */
 const F={
  tissus:[['nom','Nom','text'],['matiere','Matière','text','ex. lin, viscose, coton, jersey'],['couleur','Couleur','text'],['motif','Motif','text','uni, fleuri, rayé…'],['metrage','Métrage (m)','num'],['laize','Laize (cm)','num'],['tenue','Tenue / grammage','text','fluide, épais, 150 g/m²…'],['provenance','Provenance','text'],['prix','Prix au mètre (€)','num'],['photo','Photo','image'],['notes','Notes','area']],
- mercerie:[['categorie','Catégorie','sel',CATS],['nom','Nom / référence','text','ex. Gütermann 800, bouton nacre'],['couleur','Couleur','text'],['hex','Teinte','color'],['quantite','Quantité','num'],['unite','Unité','sel',UNITS],['taille','Taille / largeur','text','ex. 2 cm, 15 mm, 50 cm'],['photo','Photo','image'],['notes','Notes','area']],
- patrons:[['nom','Nom','text'],['type','Type','sel',['Patron','Tuto']],['marque','Marque / créatrice','text'],['categorie','Vêtement / objet','text','robe, veste, sac…'],['tailles','Tailles','text'],['metrage','Métrage conseillé','text','ex. 2,40 m en 140 cm'],['fournitures','Fournitures indiquées','area'],['possede','Je l’ai déjà','check'],['pdf','PDF du patron ou du tuto','pdf'],['photo','Photo','image'],['notes','Notes','area']],
+ mercerie:[['categorie','Catégorie','sel',CATS],['nom','Nom / référence','text','ex. Gütermann 800, bouton nacre'],['couleur','Couleur','text'],['hex','Teinte','color'],['quantite','Quantité','num'],['unite','Unité','sel',UNITS],['prix','Prix à l’unité (€)','num'],['taille','Taille / largeur','text','ex. 2 cm, 15 mm, 50 cm'],['photo','Photo','image'],['notes','Notes','area']],
+ patrons:[['nom','Nom','text'],['type','Type','sel',['Patron','Tuto']],['marque','Marque / créatrice','text'],['categorie','Vêtement / objet','text','robe, veste, sac…'],['tailles','Tailles','text'],['metrage','Métrage conseillé','text','ex. 2,40 m en 140 cm'],['fournitures','Fournitures indiquées','area'],['possede','Je l’ai déjà','check'],['pdf','PDF 1','pdf'],['pdfn','Nom du PDF 1','text','ex. Tuto'],['pdf2','PDF 2','pdf'],['pdfn2','Nom du PDF 2','text','ex. Patron A4 – taille 38'],['pdf3','PDF 3','pdf'],['pdfn3','Nom du PDF 3','text','ex. Patron A4 – taille 42'],['photo','Photo','image'],['notes','Notes','area']],
  souhaits:[['nom','Quoi ?','text'],['categorie','Catégorie','sel',WCATS],['priorite','Priorité','sel',['Haute','Moyenne','Basse']],['prix','Prix estimé (€)','num'],['lien','Lien (https://…)','text'],['notes','Notes','area']],
  projets:[['nom','Nom du projet','text'],['statut','Statut','sel',STATUTS],['patronId','Patron','patron'],['sansPatron','Pas besoin de patron','check'],['besoins','Matériel nécessaire','besoins'],['etapes','Étapes de couture (une par ligne)','etapes'],['photo','Photo / inspiration','image'],['photoFin','Photo de la réalisation','image'],['notes','Notes','area']]
 };
@@ -497,7 +500,7 @@ function open(col,item,prefill,seg){
  sheet(`<h2>${seg?'Ajouter à l’atelier':(isNew?'Nouveau ':'Modifier le ')+TITLES[col]}</h2>${seg?`<div class="seg" role="group" aria-label="Quoi ajouter">${SEG.map(([c,l])=>`<button type="button" data-seg="${c}" aria-pressed="${c===col}">${l}</button>`).join('')}</div>`:''}<form id="frm">${twoCols(F[col])}<div class="foot"><button class="btn pri" type="submit">Enregistrer</button>${isNew?'':'<button class="btn" type="button" id="delb">Supprimer</button>'}</div></form>`);
  if(col==='projets')$('#bes').innerHTML=besHTML();
 }
-function twoCols(fs){let h='',buf=[];const flush=()=>{if(buf.length)h+=`<div class="two">${buf.join('')}</div>`;buf=[]};fs.forEach(f=>{if(['num','sel','color','text'].includes(f[2])&&f[0]!=='nom'&&f[0]!=='lien')buf.push(field(f));else{flush();h+=field(f)}});flush();return h}
+function twoCols(fs){let h='',buf=[];const flush=()=>{if(buf.length)h+=`<div class="two">${buf.join('')}</div>`;buf=[]};fs.forEach(f=>{if(['num','sel','color','text'].includes(f[2])&&f[0]!=='nom'&&f[0]!=='lien'&&!/^pdfn/.test(f[0]))buf.push(field(f));else{flush();h+=field(f)}});flush();return h}
 function defaults(col){return{tissus:{metrage:''},mercerie:{categorie:'Fils',unite:'bobine',quantite:1},patrons:{type:'Patron',possede:true},souhaits:{categorie:'Tissu',priorite:'Moyenne'},projets:{statut:'Idée',besoins:[]}}[col]}
 function closeSheet(){if($('#ov').hidden)return;$('#ov').hidden=true;if(FS&&formFiles.length)gcFiles();FS=null;formFiles=[];$('#sheet').innerHTML='';modalClosed()}
 function readForm(){
@@ -552,18 +555,48 @@ function toWishes(pid){
  closeSheet();render();toast(n?`${n} élément${n>1?'s':''} ajouté${n>1?'s':''} aux souhaits`:'Déjà dans tes souhaits');
 }
 let finPhoto=null;
+function costRows(p){
+ return besoinsOf(p).map((b,i)=>{
+  const col=b.k==='tissu'?'tissus':'mercerie',it=b.ref&&b.k!=='autre'?find(col,b.ref):null;
+  if(it){const u=col==='tissus'?'m':(it.unite||''),pu=num(it.prix);
+   return `<div class="bes" data-ci="${i}"><b class="w">${esc(label(col,it))}</b>
+   <input data-cq="${i}" data-pu="${pu}" inputmode="decimal" value="${b.qte===''||b.qte==null?'':esc(String(b.qte).replace('.',','))}" aria-label="Quantité utilisée (${esc(u)})" placeholder="Utilisé (${esc(u)})">
+   <span class="meta">${pu?`× ${fmt(pu)} € ${col==='tissus'?'le mètre':'l’unité'} = <b id="cl_${i}">0</b> €`:'Prix non renseigné (à ajouter dans la fiche)'}</span></div>`}
+  return `<div class="bes" data-ci="${i}"><b class="w">${esc(b.desc||'Autre')}</b>
+   <input data-cp="${i}" inputmode="decimal" placeholder="Prix payé (€)" aria-label="Prix payé en euros">
+   <span class="meta">Pas dans le stock : indique ce que ça t’a coûté</span></div>`}).join('');
+}
+function costTotal(){
+ let t=0;
+ document.querySelectorAll('#sheet [data-cq]').forEach(e=>{const c=num(e.value)*num(e.dataset.pu),s=document.getElementById('cl_'+e.dataset.cq);if(s)s.textContent=fmt(r2(c));t+=c});
+ document.querySelectorAll('#sheet [data-cp]').forEach(e=>t+=num(e.value));
+ const o=$('#cfo');if(o)t+=num(o.value);
+ const s=$('#ctot');if(s)s.textContent=fmt(r2(t));return r2(t)
+}
 function askDone(pid){
  const p=find('projets',pid);finPhoto=null;
  if(p.statut==='Terminé'){sheet(`<h2>Photo de « ${esc(p.nom)} »</h2>${finUp()}<div class="foot"><button type="button" class="btn pri" data-finphoto="${pid}">Enregistrer</button></div>`);return}
- const bs=besoinsOf(p).filter(b=>b.ref&&b.k!=='autre'&&num(b.qte)>0);
+ const bs=besoinsOf(p).filter(b=>b.ref&&b.k!=='autre'&&find(b.k==='tissu'?'tissus':'mercerie',b.ref));
  sheet(`<h2>« ${esc(p.nom)} » terminé !</h2>${finUp()}
- ${bs.length?`<p>Veux-tu retirer le matériel utilisé de ton stock ?</p><ul class="meta">${bs.map(b=>{const col=b.k==='tissu'?'tissus':'mercerie',it=find(col,b.ref);return it?`<li>${esc(label(col,it))} : −${fmt(b.qte)} ${col==='tissus'?'m':esc(it.unite||'')}</li>`:''}).join('')}</ul>`:'<p>Aucun matériel relié au stock à déduire.</p>'}
- <div class="foot">${bs.length?`<button type="button" class="btn pri" data-fin="${pid}" data-ded="1">Terminer et déduire</button>`:''}<button type="button" class="btn ${bs.length?'':'pri'}" data-fin="${pid}">Terminer${bs.length?' sans déduire':''}</button></div>`);
+ ${besoinsOf(p).length?`<p class="f"><span>Ce que tu as utilisé</span></p><p class="meta">Corrige les quantités si tu en as utilisé plus ou moins que prévu.</p>${costRows(p)}`:'<p class="meta">Aucun matériel noté pour ce projet.</p>'}
+ <label class="f"><span>Autres frais (€)</span><input id="cfo" inputmode="decimal" placeholder="ex. fournitures achetées en plus"></label>
+ <p class="costt">Coût de revient : <b><span id="ctot">0</span> €</b></p>
+ <div class="foot">${bs.length?`<button type="button" class="btn pri" data-fin="${pid}" data-ded="1">Terminer et déduire du stock</button>`:''}<button type="button" class="btn ${bs.length?'':'pri'}" data-fin="${pid}">Terminer${bs.length?' sans déduire':''}</button></div>`);
+ costTotal();
 }
 function finish(pid,ded){
- const p=find('projets',pid);
- if(ded)besoinsOf(p).forEach(b=>{if(!b.ref||b.k==='autre')return;const col=b.k==='tissu'?'tissus':'mercerie',it=find(col,b.ref),k=col==='tissus'?'metrage':'quantite';if(it){it[k]=Math.max(0,Math.round((num(it[k])-num(b.qte))*100)/100);put(col,it)}});
- p.statut='Terminé';p.fini=new Date().toLocaleDateString('fr-FR');if(finPhoto)p.photoFin=finPhoto;finPhoto=null;put('projets',p);filt.projets='Terminés';closeSheet();render();toast('Bravo ! Projet terminé');
+ const p=find('projets',pid),B=besoinsOf(p),lignes=[];
+ document.querySelectorAll('#sheet [data-cq]').forEach(e=>{
+  const i=+e.dataset.cq,b=B[i],col=b.k==='tissu'?'tissus':'mercerie',it=find(col,b.ref),q=num(e.value);if(!it)return;
+  const c=r2(q*num(e.dataset.pu));if(q>0||c>0)lignes.push({txt:label(col,it),qte:q,unite:col==='tissus'?'m':(it.unite||''),cout:c});
+  if(ded&&q>0){const k=col==='tissus'?'metrage':'quantite';it[k]=Math.max(0,r2(num(it[k])-q));put(col,it)}
+ });
+ document.querySelectorAll('#sheet [data-cp]').forEach(e=>{const c=num(e.value);if(c>0)lignes.push({txt:B[+e.dataset.cp].desc||'Autre',cout:r2(c)})});
+ const o=$('#cfo'),autres=o?r2(num(o.value)):0;if(autres>0)lignes.push({txt:'Autres frais',cout:autres});
+ const total=costTotal();
+ p.statut='Terminé';p.fini=new Date().toLocaleDateString('fr-FR');if(finPhoto)p.photoFin=finPhoto;finPhoto=null;
+ if(total>0){p.cout=total;p.coutDetail=lignes}else{delete p.cout;delete p.coutDetail}
+ put('projets',p);filt.projets='Terminés';closeSheet();render();toast('Bravo ! Projet terminé'+(total>0?' · coût de revient '+fmt(total)+' €':''));
 }
 function finUp(){return `<div class="f"><span>Photo de ta réalisation</span><div class="up" id="finup"><span>Aucune photo</span><label class="btn">Choisir une photo<input type="file" id="finf" accept="image/*" class="vh"></label></div></div>`}
 async function finFile(inp){
@@ -890,7 +923,7 @@ $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pv').hidden)closePdf();else if(!$('#ov').hidden)closeSheet()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='cartf'||e.target.id==='cartq')return cartSubmit(e.target);if(e.target.id!=='frm')return;readForm();if(!String(FS.nom||'').trim()&&FC!=='mercerie'){toast('Donne-lui un nom');const n=$('#frm [name=nom]');n&&(n.setAttribute('aria-invalid','true'),n.focus());return}const c=FC;const wasNew=isNew;put(c,FS);formFiles=[];FS=null;closeSheet();gcFiles();if(wasNew&&tab!=='accueil')go(TABOF[c]);else render();toast('Enregistré')});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.step){const p=find('projets',t.dataset.step);p.etapes=stepsOf(p).map((x,i)=>i===+t.dataset.i?{...x,ok:t.checked}:x);put('projets',p);render();return}if(t.dataset.cpick){const c=find('panier',t.dataset.cpick);if(c){c.pris=t.checked;put('panier',c);cartRefresh()}return}if(t.dataset.up)return upload(t);if(t.id==='finf')return finFile(t);if(t.id==='impf'&&t.files[0]){importFile(t.files[0]);return}if(t.closest('#bes')&&t.tagName==='SELECT'){syncBes();const r=FS.besoins[+t.closest('.bes').dataset.i];if(t.dataset.b==='k'){r.ref='';r.desc=''}if(t.dataset.b==='ref'&&!t.value)r.desc='';$('#bes').innerHTML=besHTML()}});
-document.addEventListener('input',e=>{if(e.target.id==='q'){query=e.target.value.trim();$('#bar').innerHTML=headHTML();drawList()}});
+document.addEventListener('input',e=>{if(e.target.matches('#sheet [data-cq],#sheet [data-cp],#cfo'))costTotal();if(e.target.id==='q'){query=e.target.value.trim();$('#bar').innerHTML=headHTML();drawList()}});
 addEventListener('hashchange',()=>{if(backing)return;const h=location.hash.slice(1);if(ORDER.includes(h)&&h!==tab)go(h)});
 addEventListener('online',note);
 
