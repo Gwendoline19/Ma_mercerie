@@ -180,6 +180,8 @@ nav .badge{position:absolute;top:2px;left:50%;margin-left:5px;min-width:20px;pad
 #pvb{overflow:auto;padding:10px 0 calc(20px + var(--sb));text-align:center;-webkit-overflow-scrolling:touch}
 #pvb canvas{display:block;margin:0 auto 10px;background:#fff;box-shadow:0 2px 10px #0006;max-width:none}
 #pvb p{color:#ddd}
+#pv.isimg #pvs{display:none}#pvb .pimg{width:100%;max-width:none;height:auto;max-height:none;display:block;margin:0 auto;object-fit:contain}#pv.isimg #pvb{display:grid;align-content:start}
+.th[data-zoom],.big[data-zoom]{cursor:zoom-in}
 .small{font-size:13px;color:var(--mute)}
 code{overflow-wrap:anywhere;background:var(--viobg);padding:1px 5px;border-radius:5px;font-size:13px}
 </style>
@@ -304,7 +306,7 @@ function headHTML(){
 }
 const sum=t=>{const e=$('#sum');if(e)e.textContent=t};
 function match(o){const q=norm(query);if(!q)return true;const txt=norm(Object.values(o).filter(v=>typeof v==='string'||typeof v==='number').join(' ')+' '+(o.patronId?(find('patrons',o.patronId)||{}).nom:''));return q.split(/\s+/).every(w=>txt.includes(w))}
-function thumb(o,fb){return o.photo&&furl(o.photo)?`<img class="th" src="${furl(o.photo)}" alt="" loading="lazy">`:`<div class="th" style="${o.hex?'background-color:'+esc(o.hex):''}">${o.hex?'':esc(fb||(o.nom||'?').slice(0,1).toUpperCase())}</div>`}
+function thumb(o,fb){return o.photo&&furl(o.photo)?`<img class="th" src="${furl(o.photo)}" alt="Agrandir la photo : ${esc(o.nom||'')}" data-zoom="${esc(o.nom||'Photo')}" role="button" tabindex="0" loading="lazy">`:`<div class="th" style="${o.hex?'background-color:'+esc(o.hex):''}">${o.hex?'':esc(fb||(o.nom||'?').slice(0,1).toUpperCase())}</div>`}
 function emptyMsg(t,s){return `<div class="empty"><b>${t}</b>${s}</div>`}
 const pdfsOf=p=>p?[['pdf','pdfn'],['pdf2','pdfn2'],['pdf3','pdfn3']].map(([a,b],i)=>({id:p[a],lbl:(p[b]||'').trim()||'PDF '+(i+1)})).filter(x=>x.id&&FILES[x.id]):[];
 const pdfBtns=(p,pri,pre)=>{const L=pdfsOf(p);return L.map((x,i)=>pdfBtn(x.id,L.length>1?esc(x.lbl):(pre||'Ouvrir le PDF'),pri&&i===0)).join('')};
@@ -328,7 +330,7 @@ function projetRow(p){
   <h3>${esc(p.nom||'Sans nom')}</h3>
   <span class="pill">${esc(p.statut||'Idée')}</span>${pa&&pa.marque?`<span class="pill">${esc(pa.marque)}</span>`:''}${done?((p.fini?`<span class="pill ok">fini le ${esc(p.fini)}</span>`:'')+(p.cout?`<span class="pill">Revient à ${fmt(p.cout)} €</span>`:'')):m.length?`<span class="pill pk">${m.length} manque${m.length>1?'s':''}</span>`:'<span class="pill ok">Prêt à coudre</span>'}</div>
   ${done?'<span></span>':`<span class="pct">${stepPct(p)} %</span>`}
-  <div class="full">${fin?`<img class="big" src="${fin}" alt="Réalisation : ${esc(p.nom)}" loading="lazy">`:''}
+  <div class="full">${fin?`<img class="big" src="${fin}" alt="Agrandir la photo : ${esc(p.nom)}" data-zoom="Réalisation : ${esc(p.nom)}" role="button" tabindex="0" loading="lazy">`:''}
   <div class="meta">${pa?'Patron : '+esc(pa.nom):p.sansPatron?'Sans patron':'Pas de patron'}${bs?'<br>Matériel : '+bs:''}</div>
   ${done&&p.cout?`<div class="costc"><b>Coût de revient : ${fmt(p.cout)} €</b><ul>${(p.coutDetail||[]).map(l=>`<li>${esc(l.txt)}${l.qte?' ('+fmt(l.qte)+(l.unite?' '+esc(l.unite):'')+')':''} : ${fmt(l.cout)} €</li>`).join('')}</ul></div>`:''}${done?'':stepsHTML(p)}
   ${done?'':m.length?`<div class="miss"><b>Il manque :</b><ul>${m.map(x=>`<li>${esc(x.txt)}</li>`).join('')}</ul></div>`:'<div class="good">Tout le matériel est là ✓</div>'}</div>
@@ -538,7 +540,13 @@ async function drawPdf(){
   await pg.render({canvasContext:c.getContext('2d'),viewport:vp}).promise;
  }
 }
-function closePdf(){if($('#pv').hidden)return;$('#pv').hidden=true;$('#pvb').innerHTML='';pdfDoc=null;modalClosed()}
+let imgMode=false,imgW=100;
+function openPhoto(src,title){
+ imgMode=true;imgW=100;pdfId=null;pdfDoc=null;$('#pv').classList.add('isimg');$('#pvt').textContent=title;
+ const i=document.createElement('img');i.src=src;i.alt=title;i.className='pimg';$('#pvb').innerHTML='';$('#pvb').append(i);$('#pv').hidden=false;modalOpen($('#pv'));
+}
+function zoomImg(f){imgW=Math.max(100,Math.min(500,imgW*f));const i=$('#pvb .pimg');if(i)i.style.width=imgW+'%'}
+function closePdf(){if($('#pv').hidden)return;imgMode=false;$('#pv').classList.remove('isimg');$('#pv').hidden=true;$('#pvb').innerHTML='';pdfDoc=null;modalClosed()}
 async function shareFile(id){
  const f=FILES[id];if(!f)return;const file=new File([f.blob],f.name,{type:f.type});
  try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:f.name});return}}catch(e){if(e.name==='AbortError')return}
@@ -867,7 +875,7 @@ function settings(){
 }
 
 /* ================= Événements ================= */
-document.addEventListener('click',e=>{
+document.addEventListener('click',e=>{const z=e.target.closest('img[data-zoom]');if(z)return openPhoto(z.src,z.dataset.zoom);
  const t=e.target.closest('button');if(!t)return;const d=t.dataset;
  if(d.tab)return go(d.tab);
  if(d.themeSet){try{localStorage.setItem('mercerie-theme',d.themeSet)}catch(err){}setTheme(d.themeSet);document.querySelectorAll('[data-theme-set]').forEach(b=>b.setAttribute('aria-pressed',b===t));return}
@@ -913,14 +921,14 @@ document.addEventListener('click',e=>{
   case 'pushb':case 'syncb':return push(false);
   case 'pullb':if(!t.dataset.sure){t.dataset.sure=1;t.textContent='Confirmer : remplacer ce téléphone';t.classList.add('pri');return}return pull();
   case 'pvx':return closePdf();
-  case 'pvp':pdfScale=Math.min(4,pdfScale*1.4);return drawPdf();
-  case 'pvm':pdfScale=Math.max(.5,pdfScale/1.4);return drawPdf();
+  case 'pvp':if(imgMode)return zoomImg(1.4);pdfScale=Math.min(4,pdfScale*1.4);return drawPdf();
+  case 'pvm':if(imgMode)return zoomImg(1/1.4);pdfScale=Math.max(.5,pdfScale/1.4);return drawPdf();
   case 'pvs':return shareFile(pdfId);
   case 'delb':if(t.dataset.sure){remove(FC,FS.id);closeSheet();toast('Supprimé')}else{t.dataset.sure=1;t.textContent='Confirmer la suppression';t.classList.add('pri')}return;
  }
 });
 $('#ov').addEventListener('click',e=>{if(e.target.id==='ov')closeSheet()});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(!$('#pv').hidden)closePdf();else if(!$('#ov').hidden)closeSheet()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('img[data-zoom]')){e.preventDefault();return openPhoto(e.target.src,e.target.dataset.zoom)}if(e.key==='Escape'){if(!$('#pv').hidden)closePdf();else if(!$('#ov').hidden)closeSheet()}});
 document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='cartf'||e.target.id==='cartq')return cartSubmit(e.target);if(e.target.id!=='frm')return;readForm();if(!String(FS.nom||'').trim()&&FC!=='mercerie'){toast('Donne-lui un nom');const n=$('#frm [name=nom]');n&&(n.setAttribute('aria-invalid','true'),n.focus());return}const c=FC;const wasNew=isNew;put(c,FS);formFiles=[];FS=null;closeSheet();gcFiles();if(wasNew&&tab!=='accueil')go(TABOF[c]);else render();toast('Enregistré')});
 document.addEventListener('change',e=>{const t=e.target;if(t.dataset.step){const p=find('projets',t.dataset.step);p.etapes=stepsOf(p).map((x,i)=>i===+t.dataset.i?{...x,ok:t.checked}:x);put('projets',p);render();return}if(t.dataset.cpick){const c=find('panier',t.dataset.cpick);if(c){c.pris=t.checked;put('panier',c);cartRefresh()}return}if(t.dataset.up)return upload(t);if(t.id==='finf')return finFile(t);if(t.id==='impf'&&t.files[0]){importFile(t.files[0]);return}if(t.closest('#bes')&&t.tagName==='SELECT'){syncBes();const r=FS.besoins[+t.closest('.bes').dataset.i];if(t.dataset.b==='k'){r.ref='';r.desc=''}if(t.dataset.b==='ref'&&!t.value)r.desc='';$('#bes').innerHTML=besHTML()}});
 document.addEventListener('input',e=>{if(e.target.matches('#sheet [data-cq],#sheet [data-cp],#cfo'))costTotal();if(e.target.id==='q'){query=e.target.value.trim();$('#bar').innerHTML=headHTML();drawList()}});
